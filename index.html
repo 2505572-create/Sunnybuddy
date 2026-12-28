@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SunnyBuddy</title>
+  <title>SunnyBuddy — iPhone 16 Pro Sunflower Widget Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -352,7 +352,7 @@
         </button>
         <button id="openSwiftModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm cursor-pointer">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-          <span>Run </span>
+          <span>Run on 16 Pro</span>
         </button>
       </div>
     </div>
@@ -459,7 +459,7 @@
                 id="userNameInput"
                 type="text"
                 maxlength="24"
-                value="Titlu"
+                value="Sunshine"
                 placeholder="Type your name..."
                 class="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50/40 text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition"
               />
@@ -511,7 +511,7 @@
                 ☀️ Warm &amp; Sweet
               </button>
               <button type="button" data-vibe="hype" class="vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
-                🎉 Yeeee
+                🎉 Big Hype
               </button>
               <button type="button" data-vibe="calm" class="vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
                 🌿 Gentle Calm
@@ -589,24 +589,6 @@
               </button>
             </div>
           </div>
-        </div>
-
-        <!-- Mood Counter & iOS Note Card -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-5 border border-amber-200/80 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="text-xl">💛</span>
-              <span class="font-rounded font-bold text-slate-900 text-sm">Smile Meter</span>
-            </div>
-            <span id="smileCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400/30 text-amber-900 font-bold text-xs">1 Smile Boost</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Heads-up for iPhone 16 Pro:</strong> Apple's iOS WidgetKit pauses continuous looping animations on the Lock &amp; Home Screen to save battery, but supports <strong>interactive tap animations</strong> (tap the widget to bounce &amp; refresh greetings), <strong>time-of-day updates</strong>, and <strong>full continuous animation</strong> when opened as an app or in StandBy.
-          </p>
-          <button id="openSwiftCardBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
-            <i data-lucide="code-2" class="w-4 h-4"></i>
-            <span>Get Ready-to-Paste iPhone 16 Pro SwiftUI Code</span>
-          </button>
         </div>
       </section>
     </div>
@@ -1864,10 +1846,7 @@
       }, 950);
     }
 
-    function updateSmileCounter() {
-      const badge = document.getElementById('smileCountBadge');
-      badge.textContent = `${state.smileCount} Smile ${state.smileCount === 1 ? 'Boost' : 'Boosts'}`;
-    }
+    function updateSmileCounter() {}
 
     // --- SwiftUI + WidgetKit Code Generator ---
     function generateSwiftCode() {
@@ -2261,8 +2240,7 @@ struct SunnyBuddyWidget: Widget {
       };
 
       document.getElementById('openSwiftModalBtn').addEventListener('click', openModal);
-      document.getElementById('openSwiftCardBtn').addEventListener('click', openModal);
-      document.getElementById('closeSwiftModalBtn').addEventListener('click', closeModal);
+            document.getElementById('closeSwiftModalBtn').addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
@@ -2621,5 +2599,455 @@ struct HappySunflowerView`)
   };
 })();
 </script>
+
+<!-- Widget-Only Mode: hide Studio chrome and show only the sunflower box -->
+<style>
+  #exitWidgetOnlyBtn {
+    display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 80;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #ffffff;
+    font-family: var(--font-rounded);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  #exitWidgetOnlyBtn:hover {
+    background: rgba(15, 23, 42, 0.52);
+    transform: translateY(-1px);
+  }
+
+  body.widget-only {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+  }
+  body.widget-only header,
+  body.widget-only main section:last-child,
+  body.widget-only main section:first-child > .max-w-md,
+  body.widget-only main section:first-child > .mt-4,
+  body.widget-only main section:first-child > p {
+    display: none !important;
+  }
+  body.widget-only main {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  body.widget-only main > .grid {
+    display: block !important;
+  }
+  body.widget-only #iphoneWrapper {
+    padding-top: 0 !important;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  body.widget-only #iphoneFrame {
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 460px !important;
+  }
+  body.widget-only #iphoneFrame::before,
+  body.widget-only #iphoneFrame::after,
+  body.widget-only #iphoneFrame > div[class*="absolute -left"],
+  body.widget-only #iphoneFrame > div[class*="absolute -right"] {
+    display: none !important;
+  }
+  body.widget-only #iphoneScreen {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 18px 8px 54px !important;
+    overflow: visible !important;
+  }
+  /* Hide iPhone status bar, Dynamic Island, and Home bar */
+  body.widget-only #iphoneScreen > div:first-child,
+  body.widget-only #iphoneScreen > div:last-child {
+    display: none !important;
+  }
+  body.widget-only #screenContent {
+    overflow: visible !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  /* Hide Lock Screen clock, date, and bottom flashlight/camera buttons */
+  body.widget-only #screenContent > div > div:first-child:not(.widget-tap-card):not(.mt-4),
+  body.widget-only #screenContent > div > div:nth-child(2):not(.widget-tap-card):not([data-zodiac-block]),
+  body.widget-only #screenContent > div:last-child:not(:first-child),
+  body.widget-only #screenContent .grid.grid-cols-4,
+  body.widget-only #screenContent .ios-glass.rounded-\[28px\] {
+    display: none !important;
+  }
+  /* Lock Screen widget-only: hide clock/date/bottom buttons cleanly while keeping sunflower box + optional zodiac box */
+  body.widget-only #screenContent > .flex.flex-col.items-center.pt-5 {
+    padding-top: 0 !important;
+  }
+  body.widget-only #screenContent > .flex.flex-col.items-center.pt-5 > div:nth-child(1),
+  body.widget-only #screenContent > .flex.flex-col.items-center.pt-5 > div:nth-child(2) {
+    display: none !important;
+  }
+  body.widget-only #screenContent > .flex.flex-col.items-center.pt-5 > .mt-4 {
+    margin-top: 0 !important;
+    padding: 0 !important;
+  }
+  body.widget-only #screenContent > .pt-3.px-1 {
+    padding: 0 !important;
+  }
+  body.widget-only #screenContent .widget-tap-card {
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+  }
+  /* StandBy card looks sleek as a floating horizontal widget */
+  body.widget-only #screenContent > .widget-tap-card {
+    border-radius: 30px;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+  }
+  /* Small widget stays centered nicely */
+  body.widget-only #screenContent .grid.grid-cols-2 {
+    display: flex !important;
+    justify-content: center !important;
+  }
+  body.widget-only #screenContent .grid.grid-cols-2 > .widget-tap-card {
+    width: 196px;
+    height: 196px;
+  }
+  body.widget-only #screenContent .grid.grid-cols-2 > .grid {
+    display: none !important;
+  }
+  body.widget-only #butterflyColorPopup {
+    bottom: 0;
+  }
+  body.widget-only #exitWidgetOnlyBtn {
+    display: inline-flex;
+  }
+  body.widget-only.bg-theme-morning {
+    background: linear-gradient(165deg, #38bdf8 0%, #7dd3fc 32%, #fde68a 75%, #fca5a5 100%);
+  }
+  body.widget-only.bg-theme-afternoon {
+    background: linear-gradient(165deg, #0ea5e9 0%, #38bdf8 40%, #fef08a 85%, #fbbf24 100%);
+  }
+  body.widget-only.bg-theme-sunset {
+    background: linear-gradient(165deg, #4338ca 0%, #c026d3 36%, #f97316 74%, #fde047 100%);
+  }
+  body.widget-only.bg-theme-night {
+    background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 45%, #312e81 80%, #4c1d95 100%);
+  }
+</style>
+<script>
+(() => {
+  const headerActions = document.querySelector('header .flex.items-center.gap-2');
+  const enterBtn = document.createElement('button');
+  enterBtn.id = 'widgetOnlyBtn';
+  enterBtn.type = 'button';
+  enterBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-900 hover:bg-amber-500 transition shadow-sm cursor-pointer';
+  enterBtn.title = 'Show only the sunflower widget box';
+  enterBtn.innerHTML = '<span>🌻</span><span>Widget Only</span>';
+  if (headerActions) headerActions.prepend(enterBtn);
+
+  const exitBtn = document.createElement('button');
+  exitBtn.id = 'exitWidgetOnlyBtn';
+  exitBtn.type = 'button';
+  exitBtn.innerHTML = '<span>⚙️</span><span>Customize</span>';
+  exitBtn.title = 'Open settings & Studio';
+  document.body.appendChild(exitBtn);
+
+  const syncBgTheme = () => {
+    document.body.classList.remove('bg-theme-morning', 'bg-theme-afternoon', 'bg-theme-sunset', 'bg-theme-night');
+    document.body.classList.add(`bg-theme-${state.theme}`);
+  };
+
+  let widgetOnly = true;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('widget') === '0') {
+      widgetOnly = false;
+    } else if (params.get('widget') === '1') {
+      widgetOnly = true;
+    } else {
+      const savedWidget = localStorage.getItem('sunnybuddy_widget_only');
+      widgetOnly = savedWidget === null ? true : savedWidget === 'on';
+    }
+  } catch (e) {}
+
+  const applyWidgetOnly = (on, persist = true) => {
+    widgetOnly = on;
+    document.body.classList.toggle('widget-only', on);
+    syncBgTheme();
+    if (persist) {
+      try { localStorage.setItem('sunnybuddy_widget_only', on ? 'on' : 'off'); } catch (e) {}
+    }
+    if (on) {
+      setTimeout(() => {
+        if (typeof startButterflyRoam === 'function') startButterflyRoam();
+      }, 60);
+    }
+  };
+
+  const prevRender = renderScreen;
+  renderScreen = (wake) => {
+    prevRender(wake);
+    syncBgTheme();
+  };
+
+  enterBtn.addEventListener('click', () => applyWidgetOnly(true));
+  exitBtn.addEventListener('click', () => applyWidgetOnly(false));
+
+  applyWidgetOnly(widgetOnly, false);
+})();
+</script>
+
+
+<!-- Custom Warm Happy Messages Bank (381 messages) -->
+<script>
+(() => {
+  const warmHeaders = ["Hi {name}!", "Hello {name}!", "Hey {name}!", "Hi there, {name}!", "Hello, lovely {name}!"];
+  const customMessages = ["You make today feel brighter!", "Your smile is pure sunshine.", "So happy to see you smiling!", "You deserve endless happy moments.", "Keep shining, beautiful soul!", "Your happiness looks wonderful on you.", "Today feels better because of you.", "Never stop spreading your sunshine.", "You make ordinary moments special.", "Sending you a little extra happiness!", "Your smile deserves its own spotlight.", "May your heart stay this happy.", "You are someone's favorite reason to smile.", "Keep that beautiful smile alive.", "Happiness looks naturally good on you.", "You make the world feel warmer.", "Hope today treats you beautifully.", "Your laugh is contagious in the best way.", "You bring sunshine wherever you go.", "Stay happy, stay wonderfully you.", "A little smile suits you perfectly.", "You deserve all the good things.", "May something lovely surprise you today.", "Your presence makes everything sweeter.", "Keep collecting beautiful little moments.", "You make happiness look effortless.", "Wishing you the brightest kind of day.", "Your smile can fix cloudy days.", "You are a walking happy thought.", "May your dreams make you smile.", "You have such lovely energy.", "Keep blooming at your own pace.", "Life feels sweeter with your smile.", "You deserve a thousand happy surprises.", "May your day sparkle with joy.", "Your happiness is worth celebrating.", "You make smiles happen effortlessly.", "Keep being everyone's sunshine.", "Hope you're smiling right now.", "You are wonderfully one of a kind.", "May laughter follow you everywhere.", "Your smile is today's best thing.", "You deserve a beautiful little adventure.", "Keep finding reasons to giggle.", "You make happiness feel contagious.", "May today bring unexpected magic.", "Your cheerful heart is truly special.", "Keep wearing that lovely smile.", "You make every moment feel lighter.", "Sending sunshine straight to your heart.", "You are brighter than a sunny morning.", "May your worries feel smaller today.", "Your happiness makes everything prettier.", "Keep making beautiful memories.", "You deserve a day full of giggles.", "Your smile is a lovely gift.", "May every little thing go right.", "You make life feel more colorful.", "Stay golden, stay happy.", "Your energy brightens every room.", "May today be ridiculously wonderful.", "You deserve more reasons to laugh.", "Your smile is genuinely heartwarming.", "Keep spreading those happy vibes.", "May joy find you everywhere.", "You make good days even better.", "Here's a hug full of sunshine.", "Your happiness is contagious today.", "Keep glowing without any reason.", "May your heart dance with happiness.", "You are a beautiful little blessing.", "Your smile makes everything worthwhile.", "Hope your day feels like magic.", "You deserve the sweetest surprises.", "Keep laughing at the little things.", "You make sunshine out of everything.", "May your happiness never run out.", "You are pure positive energy.", "Keep being wonderfully adorable.", "Today is lucky to have you.", "Your smile makes mornings better.", "May life spoil you with happiness.", "You deserve every beautiful thing.", "Keep shining through every season.", "You make the little things lovely.", "Hope happiness knocks on your door.", "Your laugh is today's happy soundtrack.", "You are a reason to celebrate.", "May your day overflow with smiles.", "Keep choosing joy whenever possible.", "You make hearts feel lighter.", "Your smile is absolutely priceless.", "May beautiful things find you today.", "You deserve countless reasons to giggle.", "Your presence feels like a warm hug.", "Keep sparkling like you always do.", "You make happiness feel so easy.", "May your day be extra special.", "Your smile deserves happy music.", "You are sunshine in human form.", "Keep turning moments into memories.", "Hope today brings your favorite things.", "You deserve a little extra magic.", "Your happiness is a beautiful sight.", "May laughter fill your entire day.", "You make everything feel more cheerful.", "Keep smiling, it suits you!", "You are today's favorite happy thought.", "May good vibes surround you always.", "Your smile makes the world softer.", "You deserve a heart full of sunshine.", "Keep finding magic in everyday moments.", "You make every place feel happier.", "May today surprise you wonderfully.", "Your joy is genuinely beautiful.", "Sending you unlimited happy thoughts.", "You deserve the brightest possibilities.", "Keep laughing, keep living, keep glowing.", "Your smile is a little miracle.", "May your day feel like a celebration.", "You make happiness look so natural.", "Hope your heart feels extra light.", "You deserve endless reasons to sparkle.", "Keep spreading that beautiful kindness.", "Your cheerful spirit is unforgettable.", "May today bring happy little accidents.", "You make every sunrise more exciting.", "Stay happy, there's so much to enjoy.", "Your smile is a daily blessing.", "May your world stay colorful.", "You deserve the happiest ending today.", "Keep making people smile unknowingly.", "Your happiness is worth every celebration.", "May sunshine follow your footsteps.", "You are someone's favorite notification.", "Your smile brightens my little world.", "Keep being a bundle of joy.", "May your heart always feel appreciated.", "You deserve the softest, sweetest moments.", "Your laughter makes everything better.", "Hope today feels extra lovely.", "You are a masterpiece of happiness.", "Keep glowing like your favorite star.", "May your dreams bring happy surprises.", "You make the ordinary feel extraordinary.", "Your smile is a whole mood.", "Sending you a pocketful of sunshine.", "You deserve a lifetime of laughter.", "Keep making happiness your habit.", "May your day bloom beautifully.", "You have the sweetest kind of energy.", "Your smile makes everything feel possible.", "Hope something makes you laugh today.", "You deserve beautiful moments every day.", "Keep shining, even on ordinary days.", "Your happiness is my favorite sight.", "May every hour bring something lovely.", "You make the happiest memories.", "Stay cheerful, little things matter.", "Your smile could brighten midnight.", "May life give you extra reasons to dance.", "You deserve all the warm hugs.", "Keep spreading your wonderful magic.", "Your presence makes days more meaningful.", "May your heart feel wonderfully full.", "You are a walking ray of happiness.", "Your smile is always welcome.", "Keep making the world more joyful.", "Hope your day is full of butterflies.", "You deserve more happy beginnings.", "Your kindness makes life brighter.", "May laughter become your favorite language.", "You make happiness feel like home.", "Keep smiling through life's little adventures.", "Your joy makes today worthwhile.", "May your dreams come closer today.", "You deserve a beautiful surprise.", "Your smile is my happy place.", "Keep collecting sunshine and laughter.", "You make every day more interesting.", "Hope your heart feels lighter today.", "You are truly a happy little spark.", "May your life sparkle with possibilities.", "You deserve to feel amazing.", "Your smile makes everything brighter.", "Keep being the sweetest version of yourself.", "May happiness find you unexpectedly.", "You make good vibes look effortless.", "Your laugh is pure happiness.", "Hope today gives you butterflies.", "You deserve endless beautiful mornings.", "Keep making every moment count.", "Your cheerful face is a blessing.", "May your day be filled with wonder.", "You are more amazing than yesterday.", "Your smile makes everything feel okay.", "Keep shining your beautiful light.", "May happiness become your everyday companion.", "You deserve the biggest, warmest smile.", "Your energy is beautifully refreshing.", "Hope today makes you feel special.", "You make life a little sweeter.", "Keep dancing through your happy moments.", "May every wish bring excitement.", "You deserve a heartwarming day.", "Your smile is everyone's little sunshine.", "Keep laughing without counting the reasons.", "May your happiness grow every day.", "You are wonderfully sunshine-filled.", "Your presence is a happy surprise.", "Hope your day feels extra magical.", "You deserve more moments like this.", "Keep being a reason to smile.", "Your laughter makes my day brighter.", "May your heart stay full of wonder.", "You make the world more beautiful.", "Sending you smiles without limits.", "You deserve the happiest little adventures.", "Keep shining like nobody else.", "May your day be beautifully unpredictable.", "Your smile has its own magic.", "Hope life keeps surprising you nicely.", "You are a delightful piece of sunshine.", "Keep making beautiful things happen.", "May your heart always find joy.", "You deserve the sweetest kind of happiness.", "Your happiness makes today complete.", "Keep glowing with your lovely spirit.", "May every moment bring a giggle.", "You are a sunshine-filled masterpiece.", "Your smile is worth a million words.", "Hope your dreams make you dance.", "You deserve every little bit of joy.", "Keep spreading happiness like confetti.", "May your day be wonderfully colorful.", "Your presence makes everything feel brighter.", "You are a walking reason to celebrate.", "Keep smiling at life's surprises.", "May your happiness know no limits.", "You deserve beautiful days and nights.", "Your laughter is a lovely melody.", "Hope today feels like your favorite song.", "You make happiness look adorable.", "Keep finding reasons to be grateful.", "May your heart feel light and free.", "You deserve all the good vibes.", "Your smile makes everything more beautiful.", "Stay cheerful, the world needs it.", "You are a little ray of magic.", "May today be your happiest chapter.", "Keep making memories worth smiling about.", "Your happiness is always worth sharing.", "Hope you find joy in everything.", "You deserve a million tiny victories.", "Your smile is a happy destination.", "Keep being wonderfully positive.", "May your day shine brighter than stars.", "You make every little moment count.", "Your happiness is beautiful to witness.", "Hope something wonderful happens soon.", "You deserve laughter until your cheeks hurt.", "Keep spreading warmth wherever you wander.", "May your life feel like sunshine.", "Your smile is a beautiful superpower.", "You make every day feel promising.", "Keep celebrating your little wins.", "May happiness hug you tightly.", "You deserve the most cheerful mornings.", "Your presence makes everything more fun.", "Hope your heart is smiling too.", "You are a beautiful reason for joy.", "Keep sparkling with positive energy.", "May your day bring happy goosebumps.", "You deserve the best kind of surprises.", "Your laughter makes the world brighter.", "Keep smiling, magic happens everywhere.", "You make happiness feel so genuine.", "May every moment treat you kindly.", "You deserve to feel loved and happy.", "Your smile is a daily dose of joy.", "Keep being your own sunshine.", "Hope today gives you happy tears.", "You make even silence feel peaceful.", "May your days be filled with giggles.", "You deserve countless magical moments.", "Your cheerful spirit lights everything up.", "Keep blooming with happiness.", "May life always give you reasons to smile.", "Your smile is a beautiful habit.", "You make every day a little brighter.", "Hope happiness finds your favorite corner.", "You deserve joy without any reason.", "Keep filling the world with smiles.", "May your heart stay forever playful.", "Your happiness is simply wonderful.", "You are a walking bundle of sunshine.", "Hope today feels like a warm hug.", "You deserve the prettiest little moments.", "Keep shining through your beautiful journey.", "Your smile is sunshine after rain.", "May your dreams sparkle tonight.", "You make every moment feel special.", "Keep laughing, your joy is beautiful.", "You deserve an extra dose of happiness.", "Your presence is pure comfort.", "Hope your day feels like a fairytale.", "You are a lovely reason to smile.", "May your happiness inspire everyone around.", "Keep making life wonderfully colorful.", "Your smile deserves a standing ovation.", "You bring joy without even trying.", "May every little wish come true.", "You deserve endless cheerful surprises.", "Keep glowing with that beautiful smile.", "Your laughter makes everything feel lighter.", "Hope your day is ridiculously happy.", "You are a lovely burst of sunshine.", "May your life overflow with good moments.", "You deserve more happiness than you imagine.", "Keep spreading smiles like little gifts.", "Your smile makes today worth remembering.", "May every sunrise bring fresh excitement.", "You make happiness feel beautifully simple.", "Hope you laugh a little louder today.", "You deserve a lifetime of lovely moments.", "Keep choosing smiles over worries.", "Your cheerful heart makes everything brighter.", "May joy become your favorite routine.", "You are a beautiful spark of happiness.", "Hope your day brings unexpected smiles.", "You deserve the sweetest little victories.", "Keep making sunshine out of rainy days.", "Your smile is a treasure.", "May happiness stay close to you.", "You make every day feel worth celebrating.", "Keep glowing, your light matters.", "Hope your heart feels wonderfully happy.", "You deserve more reasons to celebrate.", "Your laughter is today's best melody.", "May your life stay full of color.", "You are a beautiful everyday surprise.", "Keep making happiness look effortless.", "Your smile is a little piece of heaven.", "Hope every moment brings something sweet.", "You deserve the happiest version of life.", "Keep smiling, brighter days are coming.", "Your presence makes happiness contagious.", "May your heart never run out of joy.", "You are sunshine wrapped in kindness.", "Hope today gives you endless giggles.", "You deserve all the beautiful things ahead.", "Keep creating reasons to smile.", "Your happiness makes the world glow.", "May your day be full of lovely surprises.", "You make smiling feel like second nature.", "Keep shining, wonderful things await.", "Your smile is a beautiful beginning.", "Hope life keeps making you giggle.", "You deserve happiness in every little detail.", "May your laughter echo everywhere.", "Keep being a little ray of sunshine.", "Your joy makes ordinary days special.", "Hope your smile never takes a vacation.", "You deserve the happiest kind of magic.", "May today be kinder than expected.", "You make the sunshine jealous.", "Keep collecting moments that make you glow.", "Your smile is always a good idea.", "May happiness dance around you today.", "You deserve every reason to smile.", "Hope your heart is dancing today.", "Keep making beautiful memories everywhere.", "You are a wonderful little miracle.", "May your life be filled with laughter.", "Your smile makes everything feel brighter.", "Here's to your happiest moments yet.", "Keep shining, the best is ahead.", "You deserve a day as lovely as you.", "May every moment bring a little sunshine.", "Your happiness is truly beautiful.", "Keep smiling, you make life sweeter!"];
+  greetings.warm = customMessages.map((sub, i) => ({
+    hi: warmHeaders[i % warmHeaders.length],
+    sub
+  }));
+  // Keep every single message rotating cleanly on every tap / Mood Boost
+  if (state.vibe === 'warm' && typeof renderScreen === 'function') {
+    renderScreen(false);
+  }
+})();
+</script>
+
+
+<!-- Lively Wallpaper Corner-Widget Mode (?corner=1 or ?corner=tr|tl|br|bl) -->
+<style>
+  #livelyCornerControls {
+    display: none;
+    position: fixed;
+    left: 16px;
+    bottom: 58px;
+    z-index: 80;
+    align-items: center;
+    gap: 6px;
+  }
+  body.lively-corner #livelyCornerControls {
+    display: inline-flex;
+  }
+  .corner-cycle-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #fff;
+    font-family: var(--font-rounded);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .corner-cycle-btn:hover {
+    background: rgba(15, 23, 42, 0.52);
+    transform: translateY(-1px);
+  }
+
+  /* Subtle ambient wallpaper glow so the empty desktop behind icons looks calm & clean */
+  body.lively-corner::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(254, 240, 138, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 42%);
+  }
+  body.lively-corner.bg-theme-night::before {
+    background:
+      radial-gradient(circle at 82% 20%, rgba(167, 139, 250, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.45) 1px, transparent 2px),
+      radial-gradient(circle at 32% 48%, rgba(255, 255, 255, 0.35) 1px, transparent 2px),
+      radial-gradient(circle at 46% 18%, rgba(254, 240, 138, 0.5) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 61% 72%, rgba(255, 255, 255, 0.4) 1px, transparent 2px),
+      radial-gradient(circle at 26% 78%, rgba(254, 240, 138, 0.35) 1.2px, transparent 2px),
+      radial-gradient(circle at 74% 82%, rgba(255, 255, 255, 0.3) 1px, transparent 2px),
+      radial-gradient(circle at 12% 52%, rgba(255, 255, 255, 0.35) 1px, transparent 2px);
+  }
+
+  body.lively-corner {
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  body.lively-corner main {
+    position: fixed !important;
+    z-index: 20 !important;
+    width: auto !important;
+    max-width: 380px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.lively-corner.corner-tr main { top: 28px; right: 28px; left: auto; bottom: auto; }
+  body.lively-corner.corner-tl main { top: 28px; left: 28px; right: auto; bottom: auto; }
+  body.lively-corner.corner-br main { bottom: 68px; right: 28px; top: auto; left: auto; }
+  body.lively-corner.corner-bl main { bottom: 68px; left: 28px; top: auto; right: auto; }
+
+  body.lively-corner #iphoneFrame {
+    max-width: 380px !important;
+  }
+  body.lively-corner #iphoneScreen {
+    padding: 12px 0 0 !important;
+  }
+  body.lively-corner #screenContent .widget-tap-card {
+    max-width: 368px;
+  }
+  body.lively-corner #butterflyColorPopup {
+    bottom: auto;
+    top: calc(100% + 10px);
+    white-space: nowrap;
+  }
+  body.lively-corner.corner-br #butterflyColorPopup,
+  body.lively-corner.corner-bl #butterflyColorPopup {
+    top: auto;
+    bottom: calc(100% + 10px);
+  }
+  body.lively-corner #exitWidgetOnlyBtn {
+    right: 16px;
+    bottom: 58px;
+  }
+  body.lively-corner.corner-bl #livelyCornerControls {
+    left: auto;
+    right: 120px;
+  }
+</style>
+<script>
+(() => {
+  const corners = ['tr', 'br', 'bl', 'tl'];
+  const cornerLabels = {
+    tr: '↗ Top-Right',
+    br: '↘ Bottom-Right',
+    bl: '↙ Bottom-Left',
+    tl: '↖ Top-Left'
+  };
+
+  let cornerMode = false;
+  let cornerPos = 'tr';
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qCorner = params.get('corner');
+    if (qCorner) {
+      cornerMode = true;
+      if (corners.includes(qCorner.toLowerCase())) cornerPos = qCorner.toLowerCase();
+    } else {
+      cornerMode = localStorage.getItem('sunnybuddy_lively_corner') === 'on';
+      const savedPos = localStorage.getItem('sunnybuddy_corner_pos');
+      if (savedPos && corners.includes(savedPos)) cornerPos = savedPos;
+    }
+  } catch (e) {}
+
+  // Add a "Corner Widget" button in the top header
+  const headerActions = document.querySelector('header .flex.items-center.gap-2');
+  const cornerEnterBtn = document.createElement('button');
+  cornerEnterBtn.id = 'cornerWidgetBtn';
+  cornerEnterBtn.type = 'button';
+  cornerEnterBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-800 border border-amber-200 hover:bg-amber-50 transition shadow-sm cursor-pointer';
+  cornerEnterBtn.title = 'Pin SunnyBuddy cleanly to a desktop corner for Lively Wallpaper';
+  cornerEnterBtn.innerHTML = '<span>↗</span><span class="hidden sm:inline">Corner</span>';
+  const widgetOnlyBtn = document.getElementById('widgetOnlyBtn');
+  if (widgetOnlyBtn && widgetOnlyBtn.parentElement) {
+    widgetOnlyBtn.after(cornerEnterBtn);
+  } else if (headerActions) {
+    headerActions.prepend(cornerEnterBtn);
+  }
+
+  // Subtle corner switcher shown only in Corner Mode
+  const controls = document.createElement('div');
+  controls.id = 'livelyCornerControls';
+  const cycleBtn = document.createElement('button');
+  cycleBtn.type = 'button';
+  cycleBtn.className = 'corner-cycle-btn';
+  cycleBtn.title = 'Move SunnyBuddy to another corner of your desktop';
+  controls.appendChild(cycleBtn);
+  document.body.appendChild(controls);
+
+  const syncCornerClasses = () => {
+    document.body.classList.remove('corner-tr', 'corner-br', 'corner-bl', 'corner-tl');
+    document.body.classList.toggle('lively-corner', cornerMode);
+    if (cornerMode) {
+      document.body.classList.add('widget-only', `corner-${cornerPos}`);
+      cycleBtn.textContent = cornerLabels[cornerPos];
+    }
+  };
+
+  const setCornerMode = (on, persist = true) => {
+    cornerMode = on;
+    syncCornerClasses();
+    if (persist) {
+      try {
+        localStorage.setItem('sunnybuddy_lively_corner', on ? 'on' : 'off');
+        localStorage.setItem('sunnybuddy_widget_only', on ? 'on' : 'off');
+      } catch (e) {}
+    }
+    if (on) {
+      setTimeout(() => {
+        if (typeof startButterflyRoam === 'function') startButterflyRoam();
+      }, 80);
+    }
+  };
+
+  cornerEnterBtn.addEventListener('click', () => setCornerMode(true));
+
+  cycleBtn.addEventListener('click', () => {
+    cornerPos = corners[(corners.indexOf(cornerPos) + 1) % corners.length];
+    try { localStorage.setItem('sunnybuddy_corner_pos', cornerPos); } catch (e) {}
+    syncCornerClasses();
+    showToast(`Moved to ${cornerLabels[cornerPos]}`);
+  });
+
+  // Clicking Customize exits Corner Mode back to full Studio
+  const exitBtn = document.getElementById('exitWidgetOnlyBtn');
+  if (exitBtn) {
+    exitBtn.addEventListener('click', () => {
+      cornerMode = false;
+      syncCornerClasses();
+      try { localStorage.setItem('sunnybuddy_lively_corner', 'off'); } catch (e) {}
+    });
+  }
+
+  // Keep body synced if user clicks regular Widget Only button
+  if (widgetOnlyBtn) {
+    widgetOnlyBtn.addEventListener('click', () => {
+      cornerMode = false;
+      syncCornerClasses();
+      try { localStorage.setItem('sunnybuddy_lively_corner', 'off'); } catch (e) {}
+    });
+  }
+
+  setCornerMode(cornerMode, false);
+})();
+</script>
+
 </body>
 </html>
