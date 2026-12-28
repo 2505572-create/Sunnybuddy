@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunnyBuddy — iPhone 16 Pro Sunflower Widget Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --font-rounded: "SF Pro Rounded", ui-rounded, "Inter", -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-ios);
+      background: radial-gradient(circle at 15% 15%, #fffbeb 0%, #fef3c7 35%, #fff7ed 70%, #f8fafc 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-rounded {
+      font-family: var(--font-rounded);
+    }
+
+    /* iPhone 16 Pro Frame */
+    .iphone-frame {
+      background: linear-gradient(145deg, #2b2927 0%, #1c1b1a 45%, #3a3734 100%);
+      box-shadow:
+        0 28px 60px -15px rgba(15, 23, 42, 0.38),
+        0 0 0 2px #524e4a,
+        inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .iphone-screen {
+      position: relative;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    /* Themes */
+    .theme-morning {
+      background: linear-gradient(165deg, #38bdf8 0%, #7dd3fc 32%, #fde68a 75%, #fca5a5 100%);
+    }
+    .theme-afternoon {
+      background: linear-gradient(165deg, #0ea5e9 0%, #38bdf8 40%, #fef08a 85%, #fbbf24 100%);
+    }
+    .theme-sunset {
+      background: linear-gradient(165deg, #4338ca 0%, #c026d3 36%, #f97316 74%, #fde047 100%);
+    }
+    .theme-night {
+      background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 45%, #312e81 80%, #4c1d95 100%);
+    }
+
+    /* Glassmorphism widgets */
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .ios-glass-dark {
+      background: rgba(15, 23, 42, 0.46);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .ios-widget-card {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.94) 0%, rgba(254, 243, 199, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 32px rgba(180, 83, 9, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .theme-night .ios-widget-card {
+      background: linear-gradient(145deg, rgba(30, 27, 75, 0.88) 0%, rgba(49, 46, 129, 0.84) 100%);
+      border: 1px solid rgba(253, 224, 71, 0.3);
+      color: #fef9c3;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Sunflower Animations */
+    @keyframes sunny-bob-bouncy {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(3deg) scale(1.04); }
+      50% { transform: translateY(0px) rotate(4deg) scale(0.98, 1.02); }
+      75% { transform: translateY(-5px) rotate(-2deg) scale(1.03); }
+    }
+
+    @keyframes sunny-bob-gentle {
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+      50% { transform: translateY(-3px) rotate(2.5deg); }
+    }
+
+    @keyframes sunny-bob-excited {
+      0%, 100% { transform: translateY(0px) rotate(-5deg) scale(1); }
+      20% { transform: translateY(-9px) rotate(5deg) scale(1.07); }
+      40% { transform: translateY(-1px) rotate(-4deg) scale(0.96, 1.05); }
+      60% { transform: translateY(-8px) rotate(6deg) scale(1.06); }
+      80% { transform: translateY(-2px) rotate(-3deg) scale(1.01); }
+    }
+
+    @keyframes petals-breathe {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(7deg) scale(1.035); }
+    }
+
+    @keyframes leaf-wave-right {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-28deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-26deg); }
+      80% { transform: rotate(6deg); }
+    }
+
+    @keyframes leaf-wave-left {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes eye-blink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+
+    @keyframes halo-pulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50% { opacity: 0.92; transform: scale(1.08); }
+    }
+
+    @keyframes float-sparkle {
+      0% { opacity: 0; transform: translateY(8px) scale(0.4) rotate(0deg); }
+      30% { opacity: 1; transform: translateY(-4px) scale(1.05) rotate(18deg); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.5) rotate(45deg); }
+    }
+
+    @keyframes wake-pop {
+      0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+      60% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes tap-giggle {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.16, 0.9) rotate(-8deg); }
+      45% { transform: scale(0.93, 1.14) rotate(8deg); }
+      70% { transform: scale(1.08, 0.96) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .anim-bouncy .sf-body {
+      animation: sunny-bob-bouncy 2.4s ease-in-out infinite;
+      transform-origin: 100px 168px;
+    }
+    .anim-gentle .sf-body {
+      animation: sunny-bob-gentle 3.4s ease-in-out infinite;
+      transform-origin: 100px 168px;
+    }
+    .anim-excited .sf-body {
+      animation: sunny-bob-excited 1.5s ease-in-out infinite;
+      transform-origin: 100px 168px;
+    }
+
+    .sf-petals {
+      animation: petals-breathe 4.2s ease-in-out infinite;
+      transform-origin: 100px 92px;
+    }
+
+    .sf-leaf-right {
+      animation: leaf-wave-right 1.9s ease-in-out infinite;
+      transform-origin: 112px 150px;
+    }
+
+    .sf-leaf-left {
+      animation: leaf-wave-left 2.8s ease-in-out infinite;
+      transform-origin: 88px 154px;
+    }
+
+    .sf-eyes-open {
+      animation: eye-blink 4.5s ease-in-out infinite;
+      transform-origin: 100px 88px;
+    }
+
+    .sf-halo {
+      animation: halo-pulse 2.8s ease-in-out infinite;
+      transform-origin: 100px 92px;
+    }
+
+    .sf-sparkle-1 { animation: float-sparkle 2.6s ease-out infinite; }
+    .sf-sparkle-2 { animation: float-sparkle 2.6s ease-out 0.9s infinite; }
+    .sf-sparkle-3 { animation: float-sparkle 2.6s ease-out 1.7s infinite; }
+
+    @keyframes wing-flap-l {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.28) rotate(18deg); }
+    }
+
+    @keyframes wing-flap-r {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.28) rotate(-18deg); }
+    }
+
+    @keyframes titli-scared-pop {
+      0% { opacity: 0; transform: translateY(4px) scale(0.5); }
+      30% { opacity: 1; transform: translateY(-4px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.8); }
+    }
+
+    .titli-actor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      z-index: 35;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 2.1s cubic-bezier(0.42, 0.04, 0.58, 0.96);
+      will-change: transform;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
+    }
+
+    .titli-actor .bf-wing-l {
+      animation: wing-flap-l 0.28s ease-in-out infinite;
+      transform-origin: 20px 20px;
+    }
+
+    .titli-actor .bf-wing-r {
+      animation: wing-flap-r 0.28s ease-in-out infinite;
+      transform-origin: 20px 20px;
+    }
+
+    /* Resting gently on the words */
+    .titli-actor.titli-resting .bf-wing-l {
+      animation-duration: 1.5s;
+    }
+    .titli-actor.titli-resting .bf-wing-r {
+      animation-duration: 1.5s;
+    }
+
+    /* Scared fast flutter when clicked! */
+    .titli-actor.titli-scared .bf-wing-l {
+      animation-duration: 0.085s;
+    }
+    .titli-actor.titli-scared .bf-wing-r {
+      animation-duration: 0.085s;
+    }
+
+    .titli-alert {
+      position: absolute;
+      top: -12px;
+      right: -6px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .titli-alert.show {
+      animation: titli-scared-pop 0.65s ease-out forwards;
+    }
+
+    /* Butterfly Day-Colour Popup Message */
+    @keyframes butterfly-msg-in {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.82); }
+      65% { opacity: 1; transform: translate(-50%, -2px) scale(1.04); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .butterfly-color-popup {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
+      z-index: 60;
+      pointer-events: none;
+      max-width: calc(100% - 24px);
+      background: rgba(255, 255, 255, 0.96);
+      color: #3b1d35;
+      border-radius: 18px;
+      padding: 8px 13px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .butterfly-color-popup.show {
+      opacity: 1;
+      animation: butterfly-msg-in 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .wake-animate {
+      animation: wake-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .giggle-burst {
+      animation: tap-giggle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Confetti particle */
+    .joy-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      z-index: 40;
+      animation: particle-fly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particle-fly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); }
+    }
+
+    /* Code block styling */
+    .swift-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      tab-size: 2;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-amber-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-sm text-white text-lg">
+          🌻
+        </div>
+        <div>
+          <h1 class="font-rounded font-bold text-slate-900 text-base sm:text-lg leading-tight">SunnyBuddy</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 leading-tight">iPhone 16 Pro Sunflower Widget Studio</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="soundToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer" title="Toggle cute baby voice greeting">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5" id="soundIcon"></i>
+          <span id="soundLabel" class="hidden sm:inline">Voice On</span>
+        </button>
+        <button id="openSwiftModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm cursor-pointer">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Run on 16 Pro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Studio Layout -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left Column: iPhone 16 Pro Interactive Preview -->
+      <section class="lg:col-span-7 flex flex-col items-center">
+        <!-- Mode Switcher Bar -->
+        <div class="w-full max-w-md mb-4 flex items-center justify-between gap-2 bg-white/85 backdrop-blur p-1.5 rounded-2xl border border-amber-200/80 shadow-sm">
+          <button type="button" data-mode="lockscreen" class="mode-tab flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-400 text-slate-900 shadow-sm">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Lock Screen</span>
+          </button>
+          <button type="button" data-mode="homescreen" class="mode-tab flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-amber-50">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>Home Screen</span>
+          </button>
+          <button type="button" data-mode="standby" class="mode-tab flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-amber-50">
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            <span>StandBy</span>
+          </button>
+        </div>
+
+        <!-- iPhone 16 Pro Mockup Container -->
+        <div id="iphoneWrapper" class="w-full flex justify-center">
+          <div id="iphoneFrame" class="iphone-frame rounded-[52px] p-[11px] w-[320px] sm:w-[348px] relative select-none">
+            <!-- Hardware Side Buttons -->
+            <div class="hidden sm:block absolute -left-[4px] top-28 w-[3px] h-7 bg-stone-500 rounded-l"></div>
+            <div class="hidden sm:block absolute -left-[4px] top-40 w-[3px] h-12 bg-stone-500 rounded-l"></div>
+            <div class="hidden sm:block absolute -left-[4px] top-56 w-[3px] h-12 bg-stone-500 rounded-l"></div>
+            <div class="hidden sm:block absolute -right-[4px] top-44 w-[3px] h-16 bg-stone-500 rounded-r"></div>
+
+            <!-- Screen -->
+            <div id="iphoneScreen" class="iphone-screen theme-morning rounded-[42px] h-[645px] sm:h-[690px] w-full flex flex-col justify-between p-4 text-white">
+              <!-- Status Bar + Dynamic Island -->
+              <div class="flex items-center justify-between px-3 pt-1 z-20 text-[12px] font-semibold tracking-tight">
+                <span id="statusTime">5:35</span>
+                <!-- Dynamic Island -->
+                <div id="dynamicIsland" class="bg-black rounded-full w-[104px] h-[28px] flex items-center justify-between px-2.5 transition-all duration-300 shadow-md">
+                  <span class="text-[11px] leading-none" id="islandEmoji">🌻</span>
+                  <div class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700/80"></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                  <div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-[1px] flex items-center">
+                    <div class="bg-white h-full w-4/5 rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Screen Content Area -->
+              <div id="screenContent" class="flex-1 flex flex-col justify-between py-2 relative z-10 overflow-hidden">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Butterfly Day-Colour Popup -->
+              <div id="butterflyColorPopup" class="butterfly-color-popup" role="status" aria-live="polite">
+                <span id="bfPopupSwatch" class="w-5 h-5 rounded-full shrink-0 border-2 border-white shadow-sm" style="background:#f59e0b;"></span>
+                <div class="min-w-0 leading-tight">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">🦋 This is your day colour!</div>
+                  <div id="bfPopupColorName" class="font-rounded font-bold text-xs text-slate-900 truncate">Golden Amber</div>
+                </div>
+              </div>
+
+              <!-- Home Indicator -->
+              <div class="flex justify-center pt-1 pb-0.5 z-20">
+                <div class="w-32 h-1.5 rounded-full bg-white/80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Bar Below Phone -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="wakeScreenBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold text-sm shadow-sm transition cursor-pointer active:scale-95">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Wake Screen &amp; Greet Me</span>
+          </button>
+          <button id="moodBoostBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-amber-200 font-semibold text-sm shadow-sm transition cursor-pointer active:scale-95">
+            <i data-lucide="heart" class="w-4 h-4 text-rose-500"></i>
+            <span>New Mood Boost</span>
+          </button>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 text-center">Tip: Tap the widget to hear “Hi [Your Name]!”, or click any butterfly 🦋 to see your day colour!</p>
+      </section>
+
+      <!-- Right Column: Personalization Studio -->
+      <section class="lg:col-span-5 space-y-4">
+        <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-sm space-y-5">
+          <div>
+            <h2 class="font-rounded font-bold text-slate-900 text-lg">Personalize Your Sunflower</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Customize your name, mood, and animation—it updates both the live preview and your iPhone 16 Pro SwiftUI widget code.</p>
+          </div>
+
+          <!-- Name Input -->
+          <div>
+            <label for="userNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Your Name</label>
+            <div class="relative">
+              <input
+                id="userNameInput"
+                type="text"
+                maxlength="24"
+                value="Sunshine"
+                placeholder="Type your name..."
+                class="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50/40 text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition"
+              />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">😊</span>
+            </div>
+          </div>
+
+          <!-- Zodiac Sign & Colour of the Day -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="zodiacSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Your Zodiac Sign</label>
+              <select
+                id="zodiacSelect"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/40 text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition cursor-pointer"
+              >
+                <option value="aries">♈ Aries</option>
+                <option value="taurus">♉ Taurus</option>
+                <option value="gemini">♊ Gemini</option>
+                <option value="cancer">♋ Cancer</option>
+                <option value="leo">♌ Leo</option>
+                <option value="virgo">♍ Virgo</option>
+                <option value="libra">♎ Libra</option>
+                <option value="scorpio">♏ Scorpio</option>
+                <option value="sagittarius">♐ Sagittarius</option>
+                <option value="capricorn" selected>♑ Capricorn</option>
+                <option value="aquarius">♒ Aquarius</option>
+                <option value="pisces">♓ Pisces</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Colour of the Day</label>
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-amber-200 bg-amber-50/40 h-[42px]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="studioColorDot" class="w-5 h-5 rounded-full shrink-0 border border-black/15 shadow-inner" style="background:#f59e0b;"></span>
+                  <span id="studioColorName" class="text-xs font-bold text-slate-800 truncate">Golden Amber</span>
+                </div>
+                <button id="shuffleColorBtn" type="button" class="text-[11px] font-semibold text-amber-700 hover:text-amber-900 px-1.5 py-0.5 rounded-md hover:bg-amber-200/60 transition cursor-pointer shrink-0" title="Preview another lucky colour">
+                  Shuffle
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Greeting Vibe -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Greeting Style</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-vibe="warm" class="vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950">
+                ☀️ Warm &amp; Sweet
+              </button>
+              <button type="button" data-vibe="hype" class="vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                🎉 Big Hype
+              </button>
+              <button type="button" data-vibe="calm" class="vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                🌿 Gentle Calm
+              </button>
+            </div>
+          </div>
+
+          <!-- Animation Energy -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Sunflower Happiness Energy</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-anim="bouncy" class="anim-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950">
+                Bouncy Joy
+              </button>
+              <button type="button" data-anim="excited" class="anim-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                Super Excited
+              </button>
+              <button type="button" data-anim="gentle" class="anim-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                Gentle Sway
+              </button>
+            </div>
+          </div>
+
+          <!-- Time of Day / Wallpaper Theme (Auto IST GMT+5:30) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Time of Day &amp; Sky</label>
+              <button id="autoIstBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-800">
+                <span>🇮🇳</span>
+                <span id="istClockBadge">Auto IST • --:--</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-theme="morning" class="theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950">
+                <span class="text-base">🌅</span>
+                <span>Morning</span>
+              </button>
+              <button type="button" data-theme="afternoon" class="theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                <span class="text-base">☀️</span>
+                <span>Sunny</span>
+              </button>
+              <button type="button" data-theme="sunset" class="theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                <span class="text-base">🌇</span>
+                <span>Sunset</span>
+              </button>
+              <button type="button" data-theme="night" class="theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                <span class="text-base">🌙</span>
+                <span>Night</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom 5-Voice Cycle (1st click -> Voice 1 ... 5th click -> Voice 5) -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Your 5 Tap Voices (1 &rarr; 5)</label>
+              <span id="nextVoiceBadge" class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">No clips yet</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-2">Upload or record up to 5 clips. Each tap on the widget plays the next voice in order.</p>
+            <div id="voiceSlotsList" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Home Screen Widget Size (shown especially for Home Screen) -->
+          <div id="widgetSizePanel">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Home Screen Widget Size</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-size="small" class="size-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                Small (2×2)
+              </button>
+              <button type="button" data-size="medium" class="size-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950">
+                Medium (4×2)
+              </button>
+              <button type="button" data-size="large" class="size-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50">
+                Large (4×4)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mood Counter & iOS Note Card -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-5 border border-amber-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💛</span>
+              <span class="font-rounded font-bold text-slate-900 text-sm">Smile Meter</span>
+            </div>
+            <span id="smileCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400/30 text-amber-900 font-bold text-xs">1 Smile Boost</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Heads-up for iPhone 16 Pro:</strong> Apple's iOS WidgetKit pauses continuous looping animations on the Lock &amp; Home Screen to save battery, but supports <strong>interactive tap animations</strong> (tap the widget to bounce &amp; refresh greetings), <strong>time-of-day updates</strong>, and <strong>full continuous animation</strong> when opened as an app or in StandBy.
+          </p>
+          <button id="openSwiftCardBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            <span>Get Ready-to-Paste iPhone 16 Pro SwiftUI Code</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SwiftUI / Xcode Modal -->
+  <div id="swiftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/70">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📱</span>
+          <div>
+            <h3 class="font-rounded font-bold text-slate-900 text-base">Install on Your iPhone 16 Pro</h3>
+            <p class="text-xs text-slate-500">SwiftUI + WidgetKit code personalized for <span id="modalNameLabel" class="font-semibold text-amber-800">Sunshine</span></p>
+          </div>
+        </div>
+        <button id="closeSwiftModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <ol class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-decimal list-inside bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+          <li>Open <strong>Xcode</strong> on a Mac &rarr; <strong>File &rarr; New &rarr; Project &rarr; iOS App</strong> (SwiftUI, name it <code class="bg-white px-1.5 py-0.5 rounded border text-xs">SunnyBuddy</code>).</li>
+          <li>Add a Widget: <strong>File &rarr; New &rarr; Target &rarr; Widget Extension</strong> (uncheck Live Activity, name it <code class="bg-white px-1.5 py-0.5 rounded border text-xs">SunnyWidget</code>).</li>
+          <li>Replace <code class="bg-white px-1.5 py-0.5 rounded border text-xs">SunnyWidget.swift</code> with the code below, plug in your iPhone 16 Pro, select it as the run destination, and press <strong>Run (⌘R)</strong>.</li>
+          <li>Long-press your Lock Screen or Home Screen &rarr; tap <strong>+</strong> &rarr; add <strong>SunnyBuddy</strong>!</li>
+        </ol>
+
+        <div class="relative">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">SunnyWidget.swift (iOS 17+ / 18+ Interactive Widget)</span>
+            <button id="copySwiftBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold text-xs transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copySwiftLabel">Copy Code</span>
+            </button>
+          </div>
+          <pre id="swiftCodeBlock" class="swift-code bg-slate-900 text-amber-100 text-[11px] sm:text-xs p-4 rounded-2xl overflow-x-auto max-h-72 leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Copied!
+  </div>
+
+  <script>
+    // --- App State ---
+    const state = {
+      name: 'Sunshine',
+      zodiac: 'capricorn',
+      colorOffset: 0,
+      mode: 'lockscreen', // 'lockscreen' | 'homescreen' | 'standby'
+      vibe: 'warm',       // 'warm' | 'hype' | 'calm'
+      anim: 'bouncy',     // 'bouncy' | 'excited' | 'gentle'
+      theme: 'sunset',    // 'morning' | 'afternoon' | 'sunset' | 'night'
+      autoIST: true,
+      size: 'medium',     // 'small' | 'medium' | 'large'
+      greetingIndex: 0,
+      smileCount: 1,
+      soundOn: true,
+      happySquint: false,
+      voiceIndex: 0
+    };
+
+    // 5 custom voice slots: { name: string, dataUrl: string } | null
+    const voiceSlots = [null, null, null, null, null];
+    let activeAudio = null;
+    let mediaRecorder = null;
+    let recordingSlotIndex = -1;
+    let recordingChunks = [];
+
+    try {
+      const savedVoices = localStorage.getItem('sunnybuddy_voices_v1');
+      if (savedVoices) {
+        const arr = JSON.parse(savedVoices);
+        if (Array.isArray(arr)) {
+          for (let i = 0; i < 5; i++) {
+            if (arr[i] && arr[i].dataUrl) voiceSlots[i] = arr[i];
+          }
+        }
+      }
+    } catch (e) {}
+
+    function saveVoiceSlots() {
+      try {
+        localStorage.setItem('sunnybuddy_voices_v1', JSON.stringify(voiceSlots));
+      } catch (e) {
+        // Storage quota exceeded on very large audio files; clips still play in-memory this session.
+      }
+    }
+
+    // Load saved preferences safely
+    try {
+      const saved = localStorage.getItem('sunnybuddy_prefs_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.name) state.name = parsed.name;
+        if (parsed.vibe) state.vibe = parsed.vibe;
+        if (parsed.anim) state.anim = parsed.anim;
+        if (typeof parsed.autoIST === 'boolean') state.autoIST = parsed.autoIST;
+        if (parsed.theme && !state.autoIST) state.theme = parsed.theme;
+        if (parsed.size) state.size = parsed.size;
+        if (parsed.zodiac) state.zodiac = parsed.zodiac;
+      }
+    } catch (e) {}
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('sunnybuddy_prefs_v1', JSON.stringify({
+          name: state.name,
+          zodiac: state.zodiac,
+          vibe: state.vibe,
+          anim: state.anim,
+          theme: state.theme,
+          autoIST: state.autoIST,
+          size: state.size
+        }));
+      } catch (e) {}
+    }
+
+    // Greetings Bank
+    const greetings = {
+      warm: [
+        { hi: 'Hi {name}!', sub: 'You make today brighter just by being here.' },
+        { hi: 'Hello {name}!', sub: 'Sending you a big warm pocket of sunshine!' },
+        { hi: 'Hey {name}!', sub: 'So happy to see your smile today!' },
+        { hi: 'Hi there, {name}!', sub: 'Good things are blooming for you today.' },
+        { hi: 'Hello, lovely {name}!', sub: 'Take a deep breath—you are doing amazing.' }
+      ],
+      hype: [
+        { hi: 'YAY, {name}!!', sub: 'Look who is about to crush today!' },
+        { hi: 'HELLO {name}!', sub: 'Main character energy activated!' },
+        { hi: 'Hey superstar {name}!', sub: 'Zero doubts—today belongs to you!' },
+        { hi: 'Hi {name}!!', sub: 'High-five from your biggest sunflower fan!' },
+        { hi: 'Let’s go, {name}!', sub: 'Your vibe is 10/10 golden sunshine!' }
+      ],
+      calm: [
+        { hi: 'Hello, {name}.', sub: 'Breathe in peace, breathe out worries.' },
+        { hi: 'Hi {name}.', sub: 'One gentle step at a time—you’ve got this.' },
+        { hi: 'Welcome back, {name}.', sub: 'May your day feel light and warm.' },
+        { hi: 'Hey {name}.', sub: 'Pause, smile, and let the sunshine in.' },
+        { hi: 'Hi there, {name}.', sub: 'Everything you need is already within you.' }
+      ]
+    };
+
+    const timePrefixes = {
+      morning: 'Good morning',
+      afternoon: 'Good afternoon',
+      sunset: 'Good evening',
+      night: 'Sweet evening'
+    };
+
+    // Zodiac Quotes & Lucky Colours of the Day
+    const zodiacBank = {
+      aries: {
+        name: 'Aries', symbol: '♈',
+        quotes: [
+          'Your bold spark lights up every room you enter today.',
+          'Lead with your fearless heart—fresh wins are cheering for you.',
+          'Your fire is unstoppable; let joy be your fuel today.'
+        ],
+        colors: [
+          { name: 'Coral Flame', hex: '#f97316', rgb: '0.98, 0.45, 0.09' },
+          { name: 'Ruby Glow', hex: '#e11d48', rgb: '0.88, 0.11, 0.28' },
+          { name: 'Sunburst Gold', hex: '#f59e0b', rgb: '0.96, 0.62, 0.04' }
+        ]
+      },
+      taurus: {
+        name: 'Taurus', symbol: '♉',
+        quotes: [
+          'Slow, cozy moments are bringing you golden luck today.',
+          'Your calm strength turns simple joys into lasting magic.',
+          'Stay grounded and savour the sweet beauty around you.'
+        ],
+        colors: [
+          { name: 'Emerald Leaf', hex: '#10b981', rgb: '0.06, 0.73, 0.51' },
+          { name: 'Blush Rose', hex: '#f472b6', rgb: '0.96, 0.45, 0.71' },
+          { name: 'Warm Honey', hex: '#d97706', rgb: '0.85, 0.47, 0.02' }
+        ]
+      },
+      gemini: {
+        name: 'Gemini', symbol: '♊',
+        quotes: [
+          'Your curious mind is attracting delightful surprises today.',
+          'A bright conversation will make your whole day sparkle.',
+          'Follow your playful ideas—wonder is right around the corner.'
+        ],
+        colors: [
+          { name: 'Lemon Zest', hex: '#eab308', rgb: '0.92, 0.70, 0.03' },
+          { name: 'Sky Breeze', hex: '#38bdf8', rgb: '0.22, 0.74, 0.97' },
+          { name: 'Mint Pop', hex: '#34d399', rgb: '0.20, 0.83, 0.60' }
+        ]
+      },
+      cancer: {
+        name: 'Cancer', symbol: '♋',
+        quotes: [
+          'Your warm, caring spirit comes back to you tenfold today.',
+          'Trust your gentle intuition—it knows the happiest path.',
+          'Wrap yourself in comfort; good energy surrounds you.'
+        ],
+        colors: [
+          { name: 'Moonlight Pearl', hex: '#cbd5e1', rgb: '0.80, 0.84, 0.88' },
+          { name: 'Seafoam Mist', hex: '#2dd4bf', rgb: '0.18, 0.83, 0.75' },
+          { name: 'Soft Peach', hex: '#fb923c', rgb: '0.98, 0.57, 0.24' }
+        ]
+      },
+      leo: {
+        name: 'Leo', symbol: '♌',
+        quotes: [
+          'Shine unapologetically—your warmth inspires everyone nearby.',
+          'Today is your stage; step out with a radiant smile.',
+          'Golden energy follows wherever your generous heart leads.'
+        ],
+        colors: [
+          { name: 'Solar Gold', hex: '#facc15', rgb: '0.98, 0.80, 0.08' },
+          { name: 'Tangerine Joy', hex: '#fb923c', rgb: '0.98, 0.57, 0.24' },
+          { name: 'Royal Plum', hex: '#9333ea', rgb: '0.58, 0.20, 0.92' }
+        ]
+      },
+      virgo: {
+        name: 'Virgo', symbol: '♍',
+        quotes: [
+          'Every thoughtful detail you touch blooms into peace today.',
+          'Be proud of how far you have come—perfection is not required.',
+          'Clarity and calm momentum are on your side all day.'
+        ],
+        colors: [
+          { name: 'Sage Meadow', hex: '#22c55e', rgb: '0.13, 0.77, 0.37' },
+          { name: 'Warm Sand', hex: '#d6b286', rgb: '0.84, 0.70, 0.53' },
+          { name: 'Sapphire Calm', hex: '#3b82f6', rgb: '0.23, 0.51, 0.96' }
+        ]
+      },
+      libra: {
+        name: 'Libra', symbol: '♎',
+        quotes: [
+          'Harmony and sweet connections are finding you effortlessly.',
+          'Your kindness balances the world—save some for yourself too.',
+          'Beauty and good luck are meeting you halfway today.'
+        ],
+        colors: [
+          { name: 'Rose Quartz', hex: '#fb7185', rgb: '0.98, 0.44, 0.52' },
+          { name: 'Pastel Sky', hex: '#60a5fa', rgb: '0.38, 0.65, 0.98' },
+          { name: 'Lilac Bloom', hex: '#c084fc', rgb: '0.75, 0.52, 0.99' }
+        ]
+      },
+      scorpio: {
+        name: 'Scorpio', symbol: '♏',
+        quotes: [
+          'Your quiet magnetism turns dreams into reality today.',
+          'Deep focus and brave energy unlock a bright breakthrough.',
+          'Trust your inner power—you are glowing from within.'
+        ],
+        colors: [
+          { name: 'Crimson Velvet', hex: '#be123c', rgb: '0.75, 0.07, 0.24' },
+          { name: 'Mystic Indigo', hex: '#6366f1', rgb: '0.39, 0.40, 0.95' },
+          { name: 'Amber Ember', hex: '#ea580c', rgb: '0.92, 0.35, 0.05' }
+        ]
+      },
+      sagittarius: {
+        name: 'Sagittarius', symbol: '♐',
+        quotes: [
+          'Adventure and laughter are waiting just ahead for you.',
+          'Your sunny optimism opens doors nobody else even sees.',
+          'Dream big today—the universe loves your free spirit.'
+        ],
+        colors: [
+          { name: 'Electric Violet', hex: '#8b5cf6', rgb: '0.55, 0.36, 0.96' },
+          { name: 'Turquoise Horizon', hex: '#06b6d4', rgb: '0.02, 0.71, 0.83' },
+          { name: 'Marigold Sun', hex: '#f59e0b', rgb: '0.96, 0.62, 0.04' }
+        ]
+      },
+      capricorn: {
+        name: 'Capricorn', symbol: '♑',
+        quotes: [
+          'Your steady heart turns small steps into big magic today.',
+          'You have already climbed so far—pause and enjoy the view.',
+          'Quiet confidence brings rewarding moments your way.'
+        ],
+        colors: [
+          { name: 'Forest Jade', hex: '#059669', rgb: '0.02, 0.59, 0.41' },
+          { name: 'Golden Amber', hex: '#f59e0b', rgb: '0.96, 0.62, 0.04' },
+          { name: 'Midnight Teal', hex: '#0f766e', rgb: '0.06, 0.46, 0.43' }
+        ]
+      },
+      aquarius: {
+        name: 'Aquarius', symbol: '♒',
+        quotes: [
+          'Your original spark is exactly the magic today needs.',
+          'Fresh ideas and happy coincidences are flowing to you.',
+          'Stay wonderfully you—your bright perspective lifts others.'
+        ],
+        colors: [
+          { name: 'Electric Cyan', hex: '#06b6d4', rgb: '0.02, 0.71, 0.83' },
+          { name: 'Periwinkle Star', hex: '#818cf8', rgb: '0.51, 0.55, 0.97' },
+          { name: 'Silver Glow', hex: '#94a3b8', rgb: '0.58, 0.64, 0.72' }
+        ]
+      },
+      pisces: {
+        name: 'Pisces', symbol: '♓',
+        quotes: [
+          'Your gentle imagination paints today in golden hues.',
+          'Good vibes and serendipity are drifting right to your shore.',
+          'Follow what feels warm and soulful—it leads to joy.'
+        ],
+        colors: [
+          { name: 'Lavender Mist', hex: '#a78bfa', rgb: '0.65, 0.55, 0.98' },
+          { name: 'Aqua Dream', hex: '#22d3ee', rgb: '0.13, 0.83, 0.93' },
+          { name: 'Peach Blossom', hex: '#fda4af', rgb: '0.99, 0.64, 0.69' }
+        ]
+      }
+    };
+
+    function getZodiacDaily() {
+      const z = zodiacBank[state.zodiac] || zodiacBank.capricorn;
+      const now = new Date();
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      const quote = z.quotes[(dayOfYear + state.greetingIndex) % z.quotes.length];
+      const color = z.colors[(dayOfYear + state.colorOffset) % z.colors.length];
+      return {
+        symbol: z.symbol,
+        signName: z.name,
+        quote,
+        color
+      };
+    }
+
+    // --- Synthesized Cheerful Chime (Web Audio API) ---
+    let audioCtx = null;
+    function playHappyChime(type = 'greet') {
+      if (!state.soundOn) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === 'giggle'
+          ? [523.25, 659.25, 783.99, 1046.5] // C5 E5 G5 C6
+          : [587.33, 739.99, 880.0];         // D5 F#5 A5
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.28);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.075);
+          osc.stop(now + idx * 0.075 + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    // --- Single Cute Baby Voice "Hi <Name>!" (Web Speech API) ---
+    let lockedBabyVoice = null;
+
+    function getBabyVoice() {
+      if (lockedBabyVoice) return lockedBabyVoice;
+      try {
+        const voices = window.speechSynthesis && window.speechSynthesis.getVoices
+          ? window.speechSynthesis.getVoices()
+          : [];
+        if (!voices || !voices.length) return null;
+        lockedBabyVoice =
+          voices.find((v) => /samantha|nicky|shelley|sandy|karen|veena|google us english|aria|jenny|zira/i.test(v.name)) ||
+          voices.find((v) => /^en(-US|-IN|-GB)?/i.test(v.lang)) ||
+          voices[0];
+        return lockedBabyVoice;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.onvoiceschanged = () => {
+          lockedBabyVoice = null;
+          getBabyVoice();
+        };
+      } catch (e) {}
+    }
+
+    function speakHiName(customText = null) {
+      if (!state.soundOn) return;
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+        const cleanName = (state.name || 'Friend').trim() || 'Friend';
+        const phrase = customText || `Hi ${cleanName}!`;
+        window.speechSynthesis.cancel();
+
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.pitch = 1.85; // Cute sweet baby voice pitch
+        utter.rate = 0.96;  // Gentle playful pace
+        utter.volume = 1.0;
+
+        const voice = getBabyVoice();
+        if (voice) utter.voice = voice;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // --- Play Next Custom Voice (1 -> 2 -> 3 -> 4 -> 5 -> 1) ---
+    function stopAnyVoice() {
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+        activeAudio = null;
+      }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function playSlotAudio(idx) {
+      const slot = voiceSlots[idx];
+      if (!slot || !slot.dataUrl) return false;
+      stopAnyVoice();
+      try {
+        activeAudio = new Audio(slot.dataUrl);
+        activeAudio.play().catch(() => {});
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getNextPlayableSlot() {
+      const loadedIndices = [];
+      for (let i = 0; i < 5; i++) {
+        if (voiceSlots[i] && voiceSlots[i].dataUrl) loadedIndices.push(i);
+      }
+      if (!loadedIndices.length) return -1;
+      const chosen = loadedIndices.find((i) => i >= state.voiceIndex);
+      return chosen !== undefined ? chosen : loadedIndices[0];
+    }
+
+    function playNextVoiceOrFallback() {
+      if (!state.soundOn) return;
+      const chosen = getNextPlayableSlot();
+      if (chosen >= 0) {
+        playSlotAudio(chosen);
+        showToast(`Playing Voice ${chosen + 1}: ${voiceSlots[chosen].name}`);
+        state.voiceIndex = (chosen + 1) % 5;
+        renderVoiceSlots();
+      } else {
+        speakHiName();
+      }
+    }
+
+    function renderVoiceSlots() {
+      const listEl = document.getElementById('voiceSlotsList');
+      const badgeEl = document.getElementById('nextVoiceBadge');
+      if (!listEl) return;
+
+      const nextSlot = getNextPlayableSlot();
+      if (badgeEl) {
+        badgeEl.textContent = nextSlot >= 0 ? `Next: Voice ${nextSlot + 1}` : 'No clips yet';
+      }
+
+      listEl.innerHTML = voiceSlots.map((slot, i) => {
+        const isNext = i === nextSlot;
+        const isRec = i === recordingSlotIndex;
+        const hasClip = !!(slot && slot.dataUrl);
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${isNext ? 'bg-amber-50 border-amber-400' : 'bg-white border-slate-200'} transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-full text-[10.5px] font-bold flex items-center justify-center shrink-0 ${hasClip ? (isNext ? 'bg-amber-400 text-slate-900' : 'bg-emerald-100 text-emerald-800') : 'bg-slate-100 text-slate-500'}">${i + 1}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-800 truncate">${hasClip ? slot.name : `Voice ${i + 1}`}</div>
+                <div class="text-[10px] text-slate-400 truncate">${isRec ? 'Recording… tap Stop' : (hasClip ? (isNext ? 'Up next on click' : 'Ready') : 'Empty slot')}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${hasClip ? `<button type="button" data-voice-play="${i}" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10.5px] font-semibold cursor-pointer" title="Preview Voice ${i + 1}">Play</button>` : ''}
+              <button type="button" data-voice-rec="${i}" class="px-2 py-1 rounded-lg ${isRec ? 'bg-rose-500 text-white' : 'bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700'} text-[10.5px] font-semibold cursor-pointer" title="Record Voice ${i + 1}">${isRec ? 'Stop' : 'Rec'}</button>
+              <label class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 text-[10.5px] font-semibold cursor-pointer" title="Upload audio file for Voice ${i + 1}">
+                Upload
+                <input type="file" accept="audio/*" data-voice-upload="${i}" class="hidden" />
+              </label>
+              ${hasClip ? `<button type="button" data-voice-clear="${i}" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-rose-600 flex items-center justify-center text-xs cursor-pointer" title="Remove Voice ${i + 1}">&times;</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-voice-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.voicePlay, 10);
+          playSlotAudio(idx);
+        });
+      });
+
+      listEl.querySelectorAll('[data-voice-clear]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.voiceClear, 10);
+          voiceSlots[idx] = null;
+          saveVoiceSlots();
+          renderVoiceSlots();
+          showToast(`Removed Voice ${idx + 1}`);
+        });
+      });
+
+      listEl.querySelectorAll('[data-voice-upload]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const idx = parseInt(input.dataset.voiceUpload, 10);
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            voiceSlots[idx] = { name: file.name.slice(0, 22), dataUrl: reader.result };
+            saveVoiceSlots();
+            renderVoiceSlots();
+            showToast(`Added Voice ${idx + 1}: ${file.name}`);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      listEl.querySelectorAll('[data-voice-rec]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleVoiceRecording(parseInt(btn.dataset.voiceRec, 10)));
+      });
+    }
+
+    function toggleVoiceRecording(idx) {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('Mic recording unavailable here — use Upload instead!');
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then((stream) => {
+          recordingSlotIndex = idx;
+          recordingChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordingChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(recordingChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onload = () => {
+              voiceSlots[idx] = { name: `My Recording ${idx + 1}`, dataUrl: reader.result };
+              recordingSlotIndex = -1;
+              saveVoiceSlots();
+              renderVoiceSlots();
+              showToast(`Saved Voice ${idx + 1}! Tap the widget to hear it.`);
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          renderVoiceSlots();
+        })
+        .catch(() => {
+          recordingSlotIndex = -1;
+          renderVoiceSlots();
+          showToast('Mic permission blocked — use Upload to add your voice!');
+        });
+    }
+
+    // --- Expressive Kawaii Animated Sunflower + Tiny Butterfly SVG Generator ---
+    function getSunflowerSVG(sizePx = 92, compact = false) {
+      const animClass = `anim-${state.anim}`;
+      const eyesMarkup = `
+          <!-- Super Happy Squinting Smile Eyes (^ ^) -->
+          <g class="sf-eyes-squint" style="display:${state.happySquint ? 'inline' : 'none'};">
+            <path d="M77 90 Q84 79 91 90" fill="none" stroke="#3b1d0a" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M109 90 Q116 79 123 90" fill="none" stroke="#3b1d0a" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M75 86 L72 83" stroke="#3b1d0a" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M125 86 L128 83" stroke="#3b1d0a" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+          <!-- Big Kawaii Sparkling Eyes with Cute Eyelashes -->
+          <g class="sf-eyes-open" style="display:${state.happySquint ? 'none' : 'inline'};">
+            <!-- Left Eye -->
+            <ellipse cx="84.5" cy="88.5" rx="7.2" ry="8" fill="#2e1507" />
+            <path d="M79 92.5 Q84.5 96.5 90 92.5" fill="#d97706" opacity="0.45" />
+            <circle cx="87.2" cy="85.2" r="2.9" fill="#ffffff" />
+            <circle cx="82.2" cy="91.4" r="1.4" fill="#ffffff" />
+            <path d="M77.5 84.5 Q74.5 82.5 73.5 80.5" fill="none" stroke="#2e1507" stroke-width="2.1" stroke-linecap="round" />
+
+            <!-- Right Eye -->
+            <ellipse cx="115.5" cy="88.5" rx="7.2" ry="8" fill="#2e1507" />
+            <path d="M110 92.5 Q115.5 96.5 121 92.5" fill="#d97706" opacity="0.45" />
+            <circle cx="118.2" cy="85.2" r="2.9" fill="#ffffff" />
+            <circle cx="113.2" cy="91.4" r="1.4" fill="#ffffff" />
+            <path d="M122.5 84.5 Q125.5 82.5 126.5 80.5" fill="none" stroke="#2e1507" stroke-width="2.1" stroke-linecap="round" />
+          </g>
+        `;
+
+      // Build 12 plump, chubby kawaii layered petals
+      let backPetals = '';
+      let frontPetals = '';
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const angle = (360 / count) * i;
+        backPetals += `<ellipse cx="100" cy="36" rx="14.5" ry="26" fill="#f59e0b" stroke="#ea580c" stroke-width="0.9" stroke-opacity="0.35" transform="rotate(${angle + 15} 100 92)" />`;
+        frontPetals += `<ellipse cx="100" cy="40" rx="13.5" ry="24.5" fill="url(#petalGrad)" stroke="#f59e0b" stroke-width="1.1" transform="rotate(${angle} 100 92)" />`;
+      }
+
+      const stemAndLeaves = compact
+        ? ''
+        : `
+          <!-- Cute Chubby Stem & Waving Leaf Arms -->
+          <path d="M100 135 Q98 156 100 182" stroke="#22c55e" stroke-width="10" stroke-linecap="round" fill="none" />
+          <path d="M100 135 Q98 156 100 182" stroke="#86efac" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55" />
+          <!-- Left Leaf -->
+          <g class="sf-leaf-left">
+            <path d="M97 159 C72 158, 59 144, 66 134 C74 125, 91 139, 97 152 Z" fill="#4ade80" stroke="#16a34a" stroke-width="1.8" />
+            <path d="M93 153 Q79 145 71 139" stroke="#dcfce7" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          </g>
+          <!-- Right Waving "Hi!" Leaf -->
+          <g class="sf-leaf-right">
+            <path d="M103 154 C129 150, 146 131, 139 120 C130 112, 111 131, 103 147 Z" fill="#4ade80" stroke="#16a34a" stroke-width="1.8" />
+            <path d="M107 148 Q123 137 133 127" stroke="#dcfce7" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          </g>
+        `;
+
+      const viewBox = compact ? '12 10 178 168' : '10 6 184 184';
+
+      return `
+        <div class="${animClass} inline-flex items-center justify-center relative cursor-pointer sf-tap-target" style="width:${sizePx}px;height:${sizePx}px;" title="Tap Sunny for a smile boost!">
+          <svg viewBox="${viewBox}" class="w-full h-full overflow-visible drop-shadow-md">
+            <defs>
+              <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="45%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+              <radialGradient id="faceGrad" cx="42%" cy="34%" r="68%">
+                <stop offset="0%" stop-color="#a15523" />
+                <stop offset="100%" stop-color="#69310d" />
+              </radialGradient>
+              <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f472b6" />
+                <stop offset="55%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#60a5fa" />
+              </linearGradient>
+            </defs>
+
+            <!-- Warm Sunbeam Halo -->
+            <circle cx="100" cy="92" r="78" fill="url(#haloGrad)" class="sf-halo" />
+
+            <!-- Floating Sparkles -->
+            <text x="20" y="42" font-size="14" class="sf-sparkle-1">✨</text>
+            <text x="24" y="132" font-size="12" class="sf-sparkle-3">💛</text>
+
+            <g class="sf-body">
+              ${stemAndLeaves}
+
+              <!-- Plump Fluffy Petals -->
+              <g class="sf-petals">
+                ${backPetals}
+                ${frontPetals}
+              </g>
+
+              <!-- Cute Soft Cocoa Center Face -->
+              <circle cx="100" cy="92" r="38.5" fill="url(#faceGrad)" stroke="#f59e0b" stroke-width="3.2" />
+              <circle cx="100" cy="92" r="34.5" fill="none" stroke="#fde68a" stroke-width="1.3" stroke-dasharray="2.5 4.5" opacity="0.65" />
+
+              <!-- Cute Rosy Cheeks with Kawaii Blush Marks -->
+              <ellipse cx="73" cy="100.5" rx="7.8" ry="4.8" fill="#fb7185" opacity="0.78" />
+              <path d="M70 102 L72.5 98.5 M74.5 102 L77 98.5" stroke="#fff1f2" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+              <ellipse cx="127" cy="100.5" rx="7.8" ry="4.8" fill="#fb7185" opacity="0.78" />
+              <path d="M123 102 L125.5 98.5 M127.5 102 L130 98.5" stroke="#fff1f2" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+
+              ${eyesMarkup}
+
+              <!-- Sweet Kawaii Open Smile with Cute Pink Tongue -->
+              <path d="M89 101.5 Q100 119 111 101.5 Q100 105.5 89 101.5 Z" fill="#f43f5e" stroke="#2e1507" stroke-width="3" stroke-linejoin="round" />
+              <ellipse cx="100" cy="109.2" rx="5.5" ry="3.2" fill="#fda4af" />
+            </g>
+
+          </svg>
+        </div>
+      `;
+    }
+
+    // --- Cute Free-Roaming Titli (Tiny Butterfly) Overlay HTML ---
+    function getTitliHTML() {
+      return `
+        <div class="titli-actor" title="Titli! Click to see your day colour">
+          <span class="titli-alert">!</span>
+          <svg viewBox="0 0 40 40" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="titliWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f472b6" />
+                <stop offset="52%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#60a5fa" />
+              </linearGradient>
+            </defs>
+            <g class="bf-wing-l">
+              <ellipse cx="12.5" cy="15.5" rx="8" ry="6" transform="rotate(-24 12.5 15.5)" fill="url(#titliWingGrad)" stroke="#ffffff" stroke-width="1.2" />
+              <ellipse cx="14.2" cy="23.5" rx="5.4" ry="4.1" transform="rotate(18 14.2 23.5)" fill="#fbcfe8" stroke="#ffffff" stroke-width="1" />
+              <circle cx="11.2" cy="15" r="1.5" fill="#ffffff" opacity="0.92" />
+            </g>
+            <g class="bf-wing-r">
+              <ellipse cx="27.5" cy="15.5" rx="8" ry="6" transform="rotate(24 27.5 15.5)" fill="url(#titliWingGrad)" stroke="#ffffff" stroke-width="1.2" />
+              <ellipse cx="25.8" cy="23.5" rx="5.4" ry="4.1" transform="rotate(-18 25.8 23.5)" fill="#fbcfe8" stroke="#ffffff" stroke-width="1" />
+              <circle cx="28.8" cy="15" r="1.5" fill="#ffffff" opacity="0.92" />
+            </g>
+            <ellipse cx="20" cy="20.5" rx="2" ry="6.2" fill="#4c1d95" />
+            <path d="M19 14.5 Q16.5 9.5 14.5 10" fill="none" stroke="#4c1d95" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M21 14.5 Q23.5 9.5 25.5 10" fill="none" stroke="#4c1d95" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // --- Helper: Current Greeting ---
+    function getActiveGreeting() {
+      const list = greetings[state.vibe] || greetings.warm;
+      const item = list[state.greetingIndex % list.length];
+      const cleanName = (state.name || 'Friend').trim() || 'Friend';
+      return {
+        hi: item.hi.replace('{name}', cleanName),
+        sub: item.sub.replace('{name}', cleanName),
+        timePrefix: `${timePrefixes[state.theme]}, ${cleanName}!`
+      };
+    }
+
+    // --- Particle Burst on Tap ---
+    function spawnJoyParticles(targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      const screen = document.getElementById('iphoneScreen');
+      const sRect = screen.getBoundingClientRect();
+      const cx = rect.left - sRect.left + rect.width / 2;
+      const cy = rect.top - sRect.top + rect.height / 2;
+      const icons = ['✨', '💛', '🌻', '☀️', '😊', '💫'];
+
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('span');
+        p.className = 'joy-particle';
+        p.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+        const dist = 42 + Math.random() * 38;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 16}px`);
+        p.style.setProperty('--rot', `${Math.round(Math.random() * 60 - 30)}deg`);
+        screen.appendChild(p);
+        setTimeout(() => p.remove(), 960);
+      }
+    }
+
+    // --- Indian Standard Time (IST, GMT+5:30) Clock & Sky Helper ---
+    function getISTClock() {
+      const now = new Date();
+      // Compute exact GMT+5:30 using Asia/Kolkata (fallback to UTC + 330m)
+      let hour24 = 12;
+      let minute = 0;
+      let dateStr = '';
+      let shortDateStr = '';
+      let ampm = 'PM';
+      try {
+        const parts = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        hour24 = parseInt(parts.find((p) => p.type === 'hour')?.value || '12', 10) % 24;
+        minute = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
+        dateStr = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric'
+        }).format(now);
+        shortDateStr = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        }).format(now);
+      } catch (e) {
+        const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+        hour24 = ist.getHours();
+        minute = ist.getMinutes();
+        dateStr = ist.toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
+        shortDateStr = ist.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+
+      ampm = hour24 >= 12 ? 'PM' : 'AM';
+      const hour12 = hour24 % 12 || 12;
+      const minStr = String(minute).padStart(2, '0');
+      const timeStr = `${hour12}:${minStr}`;
+      const timeFull = `${hour12}:${minStr} ${ampm}`;
+
+      // Map actual IST hour to sky theme
+      let istTheme = 'night';
+      if (hour24 >= 5 && hour24 < 12) {
+        istTheme = 'morning';
+      } else if (hour24 >= 12 && hour24 < 17) {
+        istTheme = 'afternoon';
+      } else if (hour24 >= 17 && hour24 < 19 || (hour24 === 19 && minute < 30)) {
+        istTheme = 'sunset';
+      } else {
+        istTheme = 'night';
+      }
+
+      return { hour24, minute, timeStr, timeFull, dateStr, shortDateStr, istTheme };
+    }
+
+    // --- Render iPhone Screen ---
+    function renderScreen(animateWake = false) {
+      const ist = getISTClock();
+      if (state.autoIST) {
+        state.theme = ist.istTheme;
+      }
+
+      const istBadge = document.getElementById('istClockBadge');
+      if (istBadge) {
+        istBadge.textContent = state.autoIST
+          ? `Live IST • ${ist.timeFull}`
+          : `Use Live IST (${ist.timeFull})`;
+      }
+
+      const screen = document.getElementById('iphoneScreen');
+      const frame = document.getElementById('iphoneFrame');
+      const content = document.getElementById('screenContent');
+      const greet = getActiveGreeting();
+      const zodiac = getZodiacDaily();
+      const wakeClass = animateWake ? 'wake-animate' : '';
+      const dotEl = document.getElementById('studioColorDot');
+      const nameEl = document.getElementById('studioColorName');
+      if (dotEl) dotEl.style.background = zodiac.color.hex;
+      if (nameEl) nameEl.textContent = zodiac.color.name;
+
+      // Update theme class
+      screen.classList.remove('theme-morning', 'theme-afternoon', 'theme-sunset', 'theme-night');
+      screen.classList.add(`theme-${state.theme}`);
+
+      // Orientation adjustment for StandBy mode
+      if (state.mode === 'standby') {
+        frame.className = 'iphone-frame rounded-[44px] p-[11px] w-full max-w-[540px] relative select-none';
+        screen.className = `iphone-screen theme-${state.theme} rounded-[34px] h-[270px] sm:h-[290px] w-full flex flex-col justify-between p-4 text-white`;
+      } else {
+        frame.className = 'iphone-frame rounded-[52px] p-[11px] w-[320px] sm:w-[348px] relative select-none';
+        screen.className = `iphone-screen theme-${state.theme} rounded-[42px] h-[645px] sm:h-[690px] w-full flex flex-col justify-between p-4 text-white`;
+      }
+
+      const timeStr = ist.timeStr;
+      const dateStr = ist.dateStr;
+      document.getElementById('statusTime').textContent = timeStr;
+
+      if (state.mode === 'lockscreen') {
+        content.innerHTML = `
+          <div class="flex flex-col items-center pt-5 text-center">
+            <div class="text-sm font-medium text-white/90 drop-shadow-sm">${dateStr}</div>
+            <div class="font-rounded font-bold text-[74px] leading-none tracking-tight text-white drop-shadow-md mt-0.5">${timeStr}</div>
+
+            <!-- Lock Screen Rectangular Widget -->
+            <div class="mt-4 w-full px-1 ${wakeClass}">
+              <div class="ios-glass rounded-3xl p-3 flex items-center gap-3 text-left transition hover:scale-[1.01] cursor-pointer widget-tap-card relative" title="Tap widget to hear Hi!">
+                ${getTitliHTML()}
+                <div class="shrink-0">
+                  ${getSunflowerSVG(74, false)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div data-role="greet-hi" class="titli-perch-word inline-block font-rounded font-bold text-lg text-white leading-tight truncate max-w-full drop-shadow-sm">${greet.hi}</div>
+                  <p data-role="greet-sub" class="titli-perch-word text-[12px] text-white/95 leading-snug mt-1 line-clamp-2">${greet.sub}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Activity: Zodiac Quote & Colour of the Day -->
+            <div data-zodiac-block="true" class="mt-3 w-full px-1 ${wakeClass}">
+              <div class="ios-glass-dark rounded-2xl px-3.5 py-2.5 text-left space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-bold text-amber-200">${zodiac.symbol} ${zodiac.signName} Quote</span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/15 text-white font-semibold text-[10px]">
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/60" style="background:${zodiac.color.hex};"></span>
+                    <span>${zodiac.color.name}</span>
+                  </span>
+                </div>
+                <p data-role="zodiac-quote" class="text-[11.5px] text-white/95 leading-snug italic">“${zodiac.quote}”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Lock Screen Quick Buttons -->
+          <div class="flex items-center justify-between px-5 pb-2">
+            <div class="w-11 h-11 rounded-full bg-black/35 backdrop-blur flex items-center justify-center text-white/90">
+              <i data-lucide="flashlight" class="w-5 h-5"></i>
+            </div>
+            <div class="text-[11px] text-white/75 font-medium">Swipe up to open</div>
+            <div class="w-11 h-11 rounded-full bg-black/35 backdrop-blur flex items-center justify-center text-white/90">
+              <i data-lucide="camera" class="w-5 h-5"></i>
+            </div>
+          </div>
+        `;
+      } else if (state.mode === 'homescreen') {
+        const isNight = state.theme === 'night';
+        const subTextColor = isNight ? 'text-amber-100/90' : 'text-amber-900/80';
+        const titleColor = isNight ? 'text-amber-200' : 'text-amber-950';
+
+        let widgetHtml = '';
+        if (state.size === 'small') {
+          widgetHtml = `
+            <div class="grid grid-cols-2 gap-3.5 items-start">
+              <div class="ios-widget-card rounded-[26px] p-2.5 aspect-square flex flex-col items-center justify-between text-center cursor-pointer widget-tap-card relative ${wakeClass}" title="Tap widget to hear Hi!">
+                ${getTitliHTML()}
+                ${getSunflowerSVG(72, true)}
+                <div class="w-full space-y-0.5">
+                  <div data-role="greet-hi" class="titli-perch-word inline-block font-rounded font-bold text-xs ${titleColor} truncate max-w-full">${greet.hi}</div>
+                  <div data-zodiac-block="true" class="inline-flex items-center justify-center gap-1 text-[9.5px] font-semibold ${subTextColor} max-w-full">
+                    <span class="w-2 h-2 rounded-full shrink-0 border border-black/15" style="background:${zodiac.color.hex};"></span>
+                    <span class="truncate">${zodiac.symbol} ${zodiac.color.name}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-0.5">
+                ${renderMockAppIcon('Photos', 'from-pink-400 to-amber-300', 'image')}
+                ${renderMockAppIcon('Weather', 'from-sky-400 to-blue-600', 'cloud-sun')}
+                ${renderMockAppIcon('Music', 'from-rose-500 to-pink-600', 'music')}
+                ${renderMockAppIcon('Notes', 'from-amber-300 to-yellow-500', 'sticky-note')}
+              </div>
+            </div>
+          `;
+        } else if (state.size === 'medium') {
+          widgetHtml = `
+            <div class="ios-widget-card rounded-[28px] p-3.5 flex items-center gap-3 cursor-pointer widget-tap-card relative ${wakeClass}" title="Tap widget to hear Hi!">
+              ${getTitliHTML()}
+              <div class="shrink-0">
+                ${getSunflowerSVG(92, false)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div data-zodiac-block="true" class="flex items-center justify-between gap-1.5 mb-1">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/25 text-[10px] font-bold ${titleColor}">
+                    <span>${zodiac.symbol}</span>
+                    <span>${zodiac.signName}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/5 text-[9.5px] font-bold ${titleColor} truncate">
+                    <span class="w-2 h-2 rounded-full shrink-0 border border-black/15" style="background:${zodiac.color.hex};"></span>
+                    <span class="truncate">${zodiac.color.name}</span>
+                  </span>
+                </div>
+                <div data-role="greet-hi" class="titli-perch-word inline-block font-rounded font-bold text-base ${titleColor} leading-tight truncate max-w-full">${greet.hi}</div>
+                <p data-zodiac-block="true" data-role="zodiac-quote" class="titli-perch-word text-[11px] ${subTextColor} leading-snug mt-0.5 italic line-clamp-2">“${zodiac.quote}”</p>
+              </div>
+            </div>
+          `;
+        } else {
+          widgetHtml = `
+            <div class="ios-widget-card rounded-[32px] p-4 flex flex-col items-center text-center gap-1.5 cursor-pointer widget-tap-card relative ${wakeClass}" title="Tap widget to hear Hi!">
+              ${getTitliHTML()}
+              <div data-zodiac-block="true" class="flex items-center justify-between w-full px-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/25 text-[10.5px] font-bold ${titleColor}">
+                  <span>${zodiac.symbol}</span>
+                  <span>${zodiac.signName}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/5 text-[10.5px] font-bold ${titleColor}">
+                  <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:${zodiac.color.hex};"></span>
+                  <span>${zodiac.color.name}</span>
+                </span>
+              </div>
+              <div class="my-0.5">
+                ${getSunflowerSVG(122, false)}
+              </div>
+              <div data-role="greet-hi" class="titli-perch-word inline-block font-rounded font-extrabold text-lg ${titleColor} leading-tight">${greet.hi}</div>
+              <p data-role="greet-sub" class="titli-perch-word text-[11.5px] ${subTextColor} leading-snug max-w-[240px]">${greet.sub}</p>
+              <div data-zodiac-block="true" class="w-full mt-1 pt-2 border-t border-amber-400/25">
+                <p data-role="zodiac-quote" class="titli-perch-word text-[11px] ${titleColor} font-medium italic leading-snug">“${zodiac.quote}”</p>
+              </div>
+            </div>
+          `;
+        }
+
+        const extraIcons = state.size === 'large'
+          ? ''
+          : `
+            <div class="grid grid-cols-4 gap-3.5 mt-4 px-1">
+              ${renderMockAppIcon('Calendar', 'from-red-500 to-rose-600', 'calendar')}
+              ${renderMockAppIcon('Camera', 'from-slate-600 to-slate-800', 'camera')}
+              ${renderMockAppIcon('Maps', 'from-emerald-400 to-teal-600', 'map-pin')}
+              ${renderMockAppIcon('Clock', 'from-slate-800 to-black', 'clock')}
+            </div>
+          `;
+
+        content.innerHTML = `
+          <div class="pt-3 px-1 flex-1 flex flex-col">
+            ${widgetHtml}
+            ${extraIcons}
+          </div>
+
+          <!-- iOS Dock -->
+          <div class="ios-glass rounded-[28px] px-3.5 py-2.5 flex items-center justify-between mx-0.5 mb-1">
+            ${renderDockIcon('from-green-400 to-emerald-600', 'phone')}
+            ${renderDockIcon('from-sky-400 to-blue-600', 'compass')}
+            ${renderDockIcon('from-emerald-400 to-green-500', 'message-circle')}
+            ${renderDockIcon('from-amber-400 to-orange-500', 'sun')}
+          </div>
+        `;
+      } else {
+        // StandBy Mode (Landscape Always-On Display on iPhone 16 Pro)
+        content.innerHTML = `
+          <div class="flex-1 flex items-center justify-between gap-4 px-4 cursor-pointer widget-tap-card relative ${wakeClass}" title="Tap widget to hear Hi!">
+            ${getTitliHTML()}
+            <div class="flex items-center gap-4">
+              <div class="shrink-0">
+                ${getSunflowerSVG(126, false)}
+              </div>
+              <div>
+                <div data-zodiac-block="true" class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-200">${zodiac.symbol} ${zodiac.signName}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/20 text-white text-[10.5px] font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/60" style="background:${zodiac.color.hex};"></span>
+                    <span>${zodiac.color.name}</span>
+                  </span>
+                </div>
+                <div data-role="greet-hi" class="titli-perch-word inline-block font-rounded font-extrabold text-2xl sm:text-3xl text-white leading-tight mt-0.5">${greet.hi}</div>
+                <p data-zodiac-block="true" data-role="zodiac-quote" class="titli-perch-word text-xs sm:text-sm text-white/95 mt-1 max-w-[250px] italic">“${zodiac.quote}”</p>
+              </div>
+            </div>
+            <div class="text-right hidden sm:block">
+              <div class="font-rounded font-bold text-4xl text-white/95 leading-none">${timeStr}</div>
+              <div class="text-xs text-white/75 mt-1">${ist.shortDateStr} • IST</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Re-render icons and attach sunflower tap listener
+      if (window.lucide) lucide.createIcons();
+
+      const widgetCards = content.querySelectorAll('.widget-tap-card');
+      widgetCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const sf = card.querySelector('.sf-tap-target') || card;
+          handleSunflowerTap(sf);
+        });
+      });
+
+      startButterflyRoam();
+    }
+
+    // --- Free-Roaming & Word-Perching Titli Controller ---
+    let butterflyTimer = null;
+    let butterflyScareTimer = null;
+    let squintTimer = null;
+    let bfPos = { x: 46, y: 12 };
+
+    function moveTitliTo(titli, x, y, durationSec, tiltDeg, scale = 1, ease = 'cubic-bezier(0.42, 0.04, 0.58, 0.96)') {
+      titli.style.transition = `transform ${durationSec}s ${ease}`;
+      titli.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) rotate(${Math.round(tiltDeg)}deg) scale(${scale})`;
+      bfPos = { x, y };
+    }
+
+    function startButterflyRoam() {
+      if (butterflyTimer) {
+        clearTimeout(butterflyTimer);
+        butterflyTimer = null;
+      }
+      if (butterflyScareTimer) {
+        clearTimeout(butterflyScareTimer);
+        butterflyScareTimer = null;
+      }
+
+      const card = document.querySelector('#screenContent .widget-tap-card');
+      const titli = card ? card.querySelector('.titli-actor') : null;
+      if (!card || !titli) return;
+
+      // Place Titli near top-left of Sunny on initial render
+      const initW = card.clientWidth || 240;
+      const initH = card.clientHeight || 100;
+      bfPos = { x: Math.min(initW - 30, 56), y: Math.max(8, initH * 0.14) };
+      titli.style.transition = 'none';
+      titli.style.transform = `translate(${Math.round(bfPos.x)}px, ${Math.round(bfPos.y)}px) rotate(-10deg)`;
+
+      const flyNext = () => {
+        const activeCard = document.querySelector('#screenContent .widget-tap-card');
+        const activeTitli = activeCard ? activeCard.querySelector('.titli-actor') : null;
+        if (!activeCard || !activeTitli) return;
+
+        const cw = activeCard.clientWidth || 240;
+        const ch = activeCard.clientHeight || 100;
+        const cardRect = activeCard.getBoundingClientRect();
+        const words = Array.from(activeCard.querySelectorAll('.titli-perch-word'));
+
+        // ~42% of the time, land gently and sit on top of the greeting/quote words!
+        const shouldPerchOnWord = words.length > 0 && Math.random() < 0.42;
+        activeTitli.classList.remove('titli-scared', 'titli-resting');
+
+        if (shouldPerchOnWord) {
+          const wordEl = words[Math.floor(Math.random() * words.length)];
+          const wRect = wordEl.getBoundingClientRect();
+          const relLeft = wRect.left - cardRect.left;
+          const relTop = wRect.top - cardRect.top;
+          const usableW = Math.max(12, Math.min(wRect.width, cw - relLeft - 24));
+          const targetX = Math.max(6, Math.min(cw - 28, relLeft + usableW * (0.15 + Math.random() * 0.65)));
+          const targetY = Math.max(4, Math.min(ch - 26, relTop - 13));
+          const dx = targetX - bfPos.x;
+          const tilt = Math.max(-18, Math.min(18, dx * 0.14));
+          const duration = +(1.4 + Math.random() * 1.1).toFixed(2);
+
+          moveTitliTo(activeTitli, targetX, targetY, duration, tilt, 1);
+
+          // Once landed on the words, slow wings down and sit peacefully for 2.2s - 3.6s
+          butterflyTimer = setTimeout(() => {
+            if (!document.body.contains(activeTitli) || activeTitli.classList.contains('titli-scared')) return;
+            activeTitli.classList.add('titli-resting');
+            moveTitliTo(activeTitli, targetX, targetY + 2, 0.35, (Math.random() > 0.5 ? 6 : -6), 0.96);
+            butterflyTimer = setTimeout(flyNext, 2200 + Math.random() * 1400);
+          }, Math.round(duration * 1000));
+        } else {
+          // Roam freely everywhere inside the widget card
+          const targetX = 8 + Math.random() * Math.max(20, cw - 36);
+          const targetY = 6 + Math.random() * Math.max(20, ch - 32);
+          const dx = targetX - bfPos.x;
+          const dy = targetY - bfPos.y;
+          const tilt = Math.max(-28, Math.min(28, dx * 0.22 + dy * 0.12));
+          const duration = +(1.5 + Math.random() * 1.5).toFixed(2);
+
+          moveTitliTo(activeTitli, targetX, targetY, duration, tilt, 1);
+          butterflyTimer = setTimeout(flyNext, Math.round((duration + 0.25 + Math.random() * 0.55) * 1000));
+        }
+      };
+
+      butterflyTimer = setTimeout(flyNext, 400);
+    }
+
+    // --- Startle Titli on Click: Fast Scared Darting Flight! ---
+    function scareTitli() {
+      const card = document.querySelector('#screenContent .widget-tap-card');
+      const titli = card ? card.querySelector('.titli-actor') : null;
+      if (!card || !titli) return;
+
+      if (butterflyTimer) {
+        clearTimeout(butterflyTimer);
+        butterflyTimer = null;
+      }
+      if (butterflyScareTimer) {
+        clearTimeout(butterflyScareTimer);
+        butterflyScareTimer = null;
+      }
+
+      const cw = card.clientWidth || 240;
+      const ch = card.clientHeight || 100;
+
+      // Show startled "!" badge & activate frantic fast wing flap
+      titli.classList.remove('titli-resting');
+      titli.classList.add('titli-scared');
+      const alertEl = titli.querySelector('.titli-alert');
+      if (alertEl) {
+        alertEl.classList.remove('show');
+        void alertEl.offsetWidth;
+        alertEl.classList.add('show');
+      }
+
+      // First dart: flee fast to the opposite far corner / edge
+      const fleeX1 = bfPos.x < cw / 2
+        ? cw - 26 - Math.random() * 24
+        : 6 + Math.random() * 24;
+      const fleeY1 = bfPos.y < ch / 2
+        ? Math.max(6, ch - 30 - Math.random() * 16)
+        : 4 + Math.random() * 16;
+      const tilt1 = fleeX1 > bfPos.x ? 34 : -34;
+
+      moveTitliTo(titli, fleeX1, fleeY1, 0.34, tilt1, 1.12, 'cubic-bezier(0.16, 1, 0.3, 1)');
+
+      // Second evasive swoop across the widget like a startled butterfly!
+      butterflyScareTimer = setTimeout(() => {
+        if (!document.body.contains(titli)) return;
+        const fleeX2 = Math.max(8, Math.min(cw - 30, cw - fleeX1 + (Math.random() * 44 - 22)));
+        const fleeY2 = 6 + Math.random() * Math.max(18, ch - 34);
+        const tilt2 = fleeX2 > bfPos.x ? 26 : -26;
+        moveTitliTo(titli, fleeX2, fleeY2, 0.44, tilt2, 1.05, 'cubic-bezier(0.22, 1, 0.36, 1)');
+
+        // Calm down and resume gentle roaming & sitting on words
+        butterflyScareTimer = setTimeout(() => {
+          if (!document.body.contains(titli)) return;
+          titli.classList.remove('titli-scared');
+          const restX = 12 + Math.random() * Math.max(20, cw - 40);
+          const restY = 8 + Math.random() * Math.max(18, ch - 34);
+          moveTitliTo(titli, restX, restY, 1.3, 0, 1);
+          butterflyTimer = setTimeout(() => {
+            startButterflyRoam();
+          }, 1450);
+        }, 520);
+      }, 360);
+    }
+
+    function renderMockAppIcon(label, gradient, iconName) {
+      return `
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-12 h-12 rounded-[14px] bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-md">
+            <i data-lucide="${iconName}" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[10px] text-white font-medium drop-shadow-sm">${label}</span>
+        </div>
+      `;
+    }
+
+    function renderDockIcon(gradient, iconName) {
+      return `
+        <div class="w-12 h-12 rounded-[14px] bg-gradient-to-br ${gradient} flex items-center justify-center text-white shadow-md">
+          <i data-lucide="${iconName}" class="w-6 h-6"></i>
+        </div>
+      `;
+    }
+
+    // --- Interactive Widget Tap (Baby Voice + Sunny Giggle + Startled Titli Flight) ---
+    function handleSunflowerTap(el) {
+      state.greetingIndex += 1;
+      state.smileCount += 1;
+      state.happySquint = true;
+      updateSmileCounter();
+
+      playNextVoiceOrFallback();
+      spawnJoyParticles(el);
+      scareTitli();
+
+      // Update greeting & zodiac quote in place so Titli's scared flight is never interrupted!
+      const greet = getActiveGreeting();
+      const zodiac = getZodiacDaily();
+      const screenContent = document.getElementById('screenContent');
+      if (screenContent) {
+        screenContent.querySelectorAll('[data-role="greet-hi"]').forEach((n) => { n.textContent = greet.hi; });
+        screenContent.querySelectorAll('[data-role="greet-sub"]').forEach((n) => { n.textContent = greet.sub; });
+        screenContent.querySelectorAll('[data-role="zodiac-quote"]').forEach((n) => { n.textContent = `“${zodiac.quote}”`; });
+        screenContent.querySelectorAll('.sf-eyes-open').forEach((n) => { n.style.display = 'none'; });
+        screenContent.querySelectorAll('.sf-eyes-squint').forEach((n) => { n.style.display = 'inline'; });
+      }
+
+      const sfTarget = document.querySelector('#screenContent .sf-tap-target');
+      if (sfTarget) {
+        sfTarget.classList.remove('giggle-burst');
+        void sfTarget.offsetWidth;
+        sfTarget.classList.add('giggle-burst');
+      }
+
+      if (squintTimer) clearTimeout(squintTimer);
+      squintTimer = setTimeout(() => {
+        state.happySquint = false;
+        const sc = document.getElementById('screenContent');
+        if (sc) {
+          sc.querySelectorAll('.sf-eyes-open').forEach((n) => { n.style.display = 'inline'; });
+          sc.querySelectorAll('.sf-eyes-squint').forEach((n) => { n.style.display = 'none'; });
+        }
+      }, 950);
+    }
+
+    function updateSmileCounter() {
+      const badge = document.getElementById('smileCountBadge');
+      badge.textContent = `${state.smileCount} Smile ${state.smileCount === 1 ? 'Boost' : 'Boosts'}`;
+    }
+
+    // --- SwiftUI + WidgetKit Code Generator ---
+    function generateSwiftCode() {
+      const safeName = ((state.name || 'Friend').trim() || 'Friend').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const z = zodiacBank[state.zodiac] || zodiacBank.capricorn;
+      const swiftQuotes = z.quotes.map((q) => `        "${q.replace(/"/g, '\\"')}"`).join(',\n');
+      const swiftColors = z.colors.map((c) => `        ("${c.name}", Color(red: ${c.rgb}))`).join(',\n');
+      return `import WidgetKit
+import SwiftUI
+import AppIntents
+import AVFoundation
+
+// 1. Interactive Tap Intent — tap the widget on your iPhone 16 Pro to hear "Hi <Name>!" & refresh!
+enum SunnyVoice {
+    static var player: AVAudioPlayer?
+    static let files = ["voice1", "voice2", "voice3", "voice4", "voice5"]
+
+    // Add voice1.m4a ... voice5.m4a to your Xcode target bundle!
+    static func playNext() {
+        let idx = UserDefaults.standard.integer(forKey: "sunnyVoiceIdx") % files.count
+        UserDefaults.standard.set((idx + 1) % files.count, forKey: "sunnyVoiceIdx")
+        guard let url = Bundle.main.url(forResource: files[idx], withExtension: "m4a") else { return }
+        player = try? AVAudioPlayer(contentsOf: url)
+        player?.play()
+    }
+}
+
+struct BoostMoodIntent: AppIntent {
+    static var title: LocalizedStringResource = "Boost Mood"
+    func perform() async throws -> some IntentResult {
+        let current = UserDefaults.standard.integer(forKey: "sunnyGreetingIdx")
+        UserDefaults.standard.set(current + 1, forKey: "sunnyGreetingIdx")
+        SunnyVoice.playNext()
+        return .result()
+    }
+}
+
+struct SunnyEntry: TimelineEntry {
+    let date: Date
+    let userName: String
+    let greeting: String
+    let zodiacLabel: String
+    let zodiacQuote: String
+    let colorName: String
+    let dailyColor: Color
+}
+
+struct SunnyProvider: TimelineProvider {
+    let userName = "${safeName}"
+    let zodiacLabel = "${z.symbol} ${z.name}"
+    let greetings = ["Hi ${safeName}!", "Hello ${safeName}!", "Hey ${safeName}!", "Hi there, ${safeName}!"]
+    let zodiacQuotes = [
+${swiftQuotes}
+    ]
+    let dailyColors: [(String, Color)] = [
+${swiftColors}
+    ]
+
+    func placeholder(in context: Context) -> SunnyEntry {
+        makeEntry(for: .now)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (SunnyEntry) -> Void) {
+        completion(makeEntry(for: .now))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<SunnyEntry>) -> Void) {
+        let nextUpdate = Calendar.current.date(byAdding: .hour, value: 1, to: .now)!
+        completion(Timeline(entries: [makeEntry(for: .now)], policy: .after(nextUpdate)))
+    }
+
+    private func makeEntry(for date: Date) -> SunnyEntry {
+        let idx = UserDefaults.standard.integer(forKey: "sunnyGreetingIdx")
+        let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
+        let colour = dailyColors[day % dailyColors.count]
+        return SunnyEntry(
+            date: date,
+            userName: userName,
+            greeting: greetings[idx % greetings.count],
+            zodiacLabel: zodiacLabel,
+            zodiacQuote: zodiacQuotes[(day + idx) % zodiacQuotes.count],
+            colorName: colour.0,
+            dailyColor: colour.1
+        )
+    }
+}
+
+// 2. Cute Kawaii Smiling Sunflower View + Tiny Butterfly
+struct HappySunflowerView: View {
+    var size: CGFloat = 58
+    var body: some View {
+        ZStack {
+            ForEach(0..<12, id: \\.self) { i in
+                Capsule()
+                    .fill(LinearGradient(colors: [Color(red: 1.0, green: 0.96, blue: 0.65), .yellow, .orange], startPoint: .top, endPoint: .bottom))
+                    .frame(width: size * 0.26, height: size * 0.46)
+                    .offset(y: -size * 0.33)
+                    .rotationEffect(.degrees(Double(i) * 30))
+            }
+            Circle()
+                .fill(Color(red: 0.48, green: 0.24, blue: 0.08))
+                .frame(width: size * 0.56, height: size * 0.56)
+            // Cute rosy cheeks
+            HStack(spacing: size * 0.28) {
+                Capsule().fill(.pink.opacity(0.75)).frame(width: size * 0.11, height: size * 0.065)
+                Capsule().fill(.pink.opacity(0.75)).frame(width: size * 0.11, height: size * 0.065)
+            }
+            .offset(y: size * 0.06)
+            // Sparkling kawaii eyes + sweet smile
+            VStack(spacing: size * 0.04) {
+                HStack(spacing: size * 0.14) {
+                    ZStack {
+                        Circle().fill(Color(red: 0.18, green: 0.08, blue: 0.03)).frame(width: size * 0.11, height: size * 0.11)
+                        Circle().fill(.white).frame(width: size * 0.042, height: size * 0.042).offset(x: size * 0.02, y: -size * 0.02)
+                    }
+                    ZStack {
+                        Circle().fill(Color(red: 0.18, green: 0.08, blue: 0.03)).frame(width: size * 0.11, height: size * 0.11)
+                        Circle().fill(.white).frame(width: size * 0.042, height: size * 0.042).offset(x: size * 0.02, y: -size * 0.02)
+                    }
+                }
+                Image(systemName: "mouth.fill")
+                    .font(.system(size: size * 0.13, weight: .bold))
+                    .foregroundStyle(.pink)
+            }
+            // Tiny butterfly hovering near the top-right petal
+            Text("🦋")
+                .font(.system(size: size * 0.24))
+                .offset(x: size * 0.42, y: -size * 0.38)
+                .rotationEffect(.degrees(-12))
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+// 3. Widget Layout (Lock Screen + Home Screen + StandBy)
+struct SunnyWidgetView: View {
+    @Environment(\\.widgetFamily) var family
+    var entry: SunnyEntry
+
+    var body: some View {
+        Button(intent: BoostMoodIntent()) {
+            switch family {
+            case .accessoryRectangular: // iPhone 16 Pro Lock Screen Widget
+                HStack(spacing: 8) {
+                    HappySunflowerView(size: 38)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(entry.greeting) • \(entry.colorName)")
+                            .font(.system(.caption, design: .rounded)).bold().lineLimit(1)
+                        Text(entry.zodiacQuote).font(.caption2).lineLimit(2)
+                    }
+                }
+            default: // Home Screen & StandBy
+                HStack(spacing: 12) {
+                    HappySunflowerView(size: family == .systemSmall ? 52 : 70)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Text(entry.zodiacLabel)
+                                .font(.caption2).bold()
+                            HStack(spacing: 4) {
+                                Circle().fill(entry.dailyColor).frame(width: 8, height: 8)
+                                Text(entry.colorName).font(.caption2).bold()
+                            }
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(.ultraThinMaterial, in: Capsule())
+                        }
+                        Text(entry.greeting)
+                            .font(.system(.title3, design: .rounded)).bold()
+                            .foregroundStyle(Color(red: 0.45, green: 0.22, blue: 0.02))
+                        Text("“\(entry.zodiacQuote)”")
+                            .font(.system(.caption, design: .rounded)).italic()
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(8)
+            }
+        }
+        .buttonStyle(.plain)
+        .containerBackground(for: .widget) {
+            let istCal: Calendar = {
+                var c = Calendar.current
+                c.timeZone = TimeZone(identifier: "Asia/Kolkata") ?? .current
+                return c
+            }()
+            let hour = istCal.component(.hour, from: entry.date)
+            let colors: [Color] = switch hour {
+            case 5..<12:  [Color(red: 0.99, green: 0.97, blue: 0.88), Color(red: 0.85, green: 0.95, blue: 1.0)]
+            case 12..<17: [Color(red: 1.0, green: 0.98, blue: 0.86), Color(red: 1.0, green: 0.91, blue: 0.65)]
+            case 17..<20: [Color(red: 1.0, green: 0.91, blue: 0.84), Color(red: 0.98, green: 0.82, blue: 0.90)]
+            default:      [Color(red: 0.14, green: 0.13, blue: 0.30), Color(red: 0.24, green: 0.18, blue: 0.45)]
+            }
+            LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+}
+
+@main
+struct SunnyBuddyWidget: Widget {
+    let kind = "SunnyBuddyWidget"
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: SunnyProvider()) { entry in
+            SunnyWidgetView(entry: entry)
+        }
+        .configurationDisplayName("SunnyBuddy")
+        .description("A happy smiling sunflower that greets you every time you check your iPhone.")
+        .supportedFamilies([.accessoryRectangular, .systemSmall, .systemMedium, .systemLarge])
+    }
+}`;
+    }
+
+    // --- UI Sync Helpers ---
+    function syncActiveButtons() {
+      document.querySelectorAll('.mode-tab').forEach((btn) => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = active
+          ? 'mode-tab flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-400 text-slate-900 shadow-sm'
+          : 'mode-tab flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-amber-50';
+      });
+
+      document.querySelectorAll('.vibe-btn').forEach((btn) => {
+        const active = btn.dataset.vibe === state.vibe;
+        btn.className = active
+          ? 'vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950'
+          : 'vibe-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+      });
+
+      document.querySelectorAll('.anim-btn').forEach((btn) => {
+        const active = btn.dataset.anim === state.anim;
+        btn.className = active
+          ? 'anim-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950'
+          : 'anim-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+      });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const active = btn.dataset.theme === state.theme;
+        btn.className = active
+          ? 'theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950'
+          : 'theme-btn flex flex-col items-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+      });
+
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        const active = btn.dataset.size === state.size;
+        btn.className = active
+          ? 'size-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-100 border-amber-400 text-amber-950'
+          : 'size-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-700 hover:bg-amber-50';
+      });
+
+      const autoBtn = document.getElementById('autoIstBtn');
+      if (autoBtn) {
+        autoBtn.className = state.autoIST
+          ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-800'
+          : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer bg-white border-slate-200 text-slate-600 hover:bg-amber-50';
+      }
+
+      const sizePanel = document.getElementById('widgetSizePanel');
+      sizePanel.style.opacity = state.mode === 'homescreen' ? '1' : '0.55';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('userNameInput');
+      nameInput.value = state.name;
+
+      nameInput.addEventListener('input', (e) => {
+        state.name = e.target.value;
+        savePrefs();
+        renderScreen(false);
+      });
+
+      const zodiacSelect = document.getElementById('zodiacSelect');
+      zodiacSelect.value = state.zodiac;
+      zodiacSelect.addEventListener('change', (e) => {
+        state.zodiac = e.target.value;
+        state.colorOffset = 0;
+        savePrefs();
+        renderScreen(true);
+      });
+
+      document.getElementById('shuffleColorBtn').addEventListener('click', () => {
+        state.colorOffset += 1;
+        renderScreen(false);
+      });
+
+      document.querySelectorAll('.mode-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          syncActiveButtons();
+          renderScreen(true);
+        });
+      });
+
+      document.querySelectorAll('.vibe-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.vibe = btn.dataset.vibe;
+          state.greetingIndex = 0;
+          savePrefs();
+          syncActiveButtons();
+          renderScreen(true);
+        });
+      });
+
+      document.querySelectorAll('.anim-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.anim = btn.dataset.anim;
+          savePrefs();
+          syncActiveButtons();
+          renderScreen(false);
+        });
+      });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.autoIST = false;
+          state.theme = btn.dataset.theme;
+          savePrefs();
+          syncActiveButtons();
+          renderScreen(false);
+        });
+      });
+
+      document.getElementById('autoIstBtn').addEventListener('click', () => {
+        state.autoIST = true;
+        const ist = getISTClock();
+        state.theme = ist.istTheme;
+        savePrefs();
+        syncActiveButtons();
+        renderScreen(true);
+        showToast(`Synced to Indian Standard Time (${ist.timeFull} IST)`);
+      });
+
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.size = btn.dataset.size;
+          state.mode = 'homescreen';
+          savePrefs();
+          syncActiveButtons();
+          renderScreen(true);
+        });
+      });
+
+      document.getElementById('wakeScreenBtn').addEventListener('click', () => {
+        playNextVoiceOrFallback();
+        state.smileCount += 1;
+        updateSmileCounter();
+        renderScreen(true);
+      });
+
+      document.getElementById('moodBoostBtn').addEventListener('click', () => {
+        state.greetingIndex += 1;
+        state.smileCount += 1;
+        updateSmileCounter();
+        playNextVoiceOrFallback();
+        renderScreen(true);
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        const label = document.getElementById('soundLabel');
+        const icon = document.getElementById('soundIcon');
+        label.textContent = state.soundOn ? 'Voice On' : 'Muted';
+        icon.setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+        if (window.lucide) lucide.createIcons();
+        if (state.soundOn) {
+          playNextVoiceOrFallback();
+        } else {
+          stopAnyVoice();
+        }
+      });
+
+      // Modal controls
+      const modal = document.getElementById('swiftModal');
+      const openModal = () => {
+        document.getElementById('modalNameLabel').textContent = (state.name || 'Friend').trim() || 'Friend';
+        document.getElementById('swiftCodeBlock').textContent = generateSwiftCode();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('openSwiftModalBtn').addEventListener('click', openModal);
+      document.getElementById('openSwiftCardBtn').addEventListener('click', openModal);
+      document.getElementById('closeSwiftModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('copySwiftBtn').addEventListener('click', () => {
+        const code = generateSwiftCode();
+        const onCopied = () => {
+          document.getElementById('copySwiftLabel').textContent = 'Copied!';
+          showToast('SwiftUI widget code copied!');
+          setTimeout(() => {
+            document.getElementById('copySwiftLabel').textContent = 'Copy Code';
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(onCopied).catch(() => fallbackCopy(code, onCopied));
+        } else {
+          fallbackCopy(code, onCopied);
+        }
+      });
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          cb();
+        } catch (e) {
+          showToast('Select the code box to copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (state.autoIST) {
+        state.theme = getISTClock().istTheme;
+      }
+      syncActiveButtons();
+      renderVoiceSlots();
+      renderScreen(true);
+
+      // Keep Indian Standard Time (GMT+5:30) clock & sky live every 15 seconds
+      let istInterval = null;
+      if (istInterval) clearInterval(istInterval);
+      istInterval = setInterval(() => {
+        const ist = getISTClock();
+        const badge = document.getElementById('istClockBadge');
+        if (badge) {
+          badge.textContent = state.autoIST
+            ? `Live IST • ${ist.timeFull}`
+            : `Use Live IST (${ist.timeFull})`;
+        }
+        const statusEl = document.getElementById('statusTime');
+        if (statusEl) statusEl.textContent = ist.timeStr;
+        if (state.autoIST && state.theme !== ist.istTheme) {
+          state.theme = ist.istTheme;
+          syncActiveButtons();
+          renderScreen(false);
+        }
+      }, 15000);
+    });
+  </script>
+<!-- SunnyBuddy fixes -->
+<style>
+  #userNameInput { padding-right: 2.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    #iphoneScreen *, .joy-particle { animation: none !important; }
+  }
+</style>
+<script>
+(() => {
+  const clean = (s) => String(s || '').replace(/[<>]/g, '');
+  const IST = { timeZone: 'Asia/Kolkata' };
+  const istDay = () => new Date().toLocaleDateString('en-CA', IST); // YYYY-MM-DD
+
+  // 1. Names and audio file names can no longer inject HTML
+  state.name = clean(state.name);
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'userNameInput') e.target.value = clean(e.target.value);
+  }, true);
+  const baseVoices = renderVoiceSlots;
+  renderVoiceSlots = () => {
+    voiceSlots.forEach((v) => { if (v) v.name = clean(v.name); });
+    baseVoices();
+  };
+
+  // 2. Daily quote and colour change at Indian midnight
+  getZodiacDaily = () => {
+    const z = zodiacBank[state.zodiac] || zodiacBank.capricorn;
+    const day = Math.round((Date.parse(istDay()) - Date.parse(istDay().slice(0, 4) + '-01-01')) / 86400000) + 1;
+    return {
+      symbol: z.symbol, signName: z.name,
+      quote: z.quotes[(day + state.greetingIndex) % z.quotes.length],
+      color: z.colors[(day + state.colorOffset) % z.colors.length]
+    };
+  };
+
+  // 3. Sky buttons stay in step, and StandBy fits narrow screens
+  const baseRender = renderScreen;
+  let shownDay = istDay();
+  renderScreen = (wake) => { baseRender(wake); syncActiveButtons(); };
+  const baseSVG = getSunflowerSVG;
+  getSunflowerSVG = (size, compact) =>
+    baseSVG(state.mode === 'standby' && window.innerWidth < 640 ? 80 : size, compact);
+
+  // 4. The big clocks now tick
+  setInterval(() => {
+    if (istDay() !== shownDay) { shownDay = istDay(); renderScreen(false); return; }
+    const t = getISTClock().timeStr;
+    document.querySelectorAll('#screenContent .text-\\[74px\\], #screenContent .text-4xl')
+      .forEach((n) => { n.textContent = t; });
+  }, 5000);
+
+  // 5. Toasts no longer cut each other off; warn when a clip can't be saved
+  let toastTimer;
+  showToast = (msg) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-2');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 2600);
+  };
+  saveVoiceSlots = () => {
+    try { localStorage.setItem('sunnybuddy_voices_v1', JSON.stringify(voiceSlots)); }
+    catch (e) { setTimeout(() => showToast('Clip too large to save. It will be gone after reload.'), 50); }
+  };
+
+  // 6. Unmuting no longer uses up a tap voice
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#soundToggleBtn')) return;
+    e.stopPropagation();
+    state.soundOn = !state.soundOn;
+    if (!state.soundOn) stopAnyVoice();
+    document.getElementById('soundLabel').textContent = state.soundOn ? 'Voice On' : 'Muted';
+    document.getElementById('soundIcon').setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+    if (window.lucide) lucide.createIcons();
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('closeSwiftModalBtn').click();
+  });
+
+  // 7. SwiftUI: greeting style, readable night text, 7:30 pm night switch
+  const baseSwift = generateSwiftCode;
+  generateSwiftCode = () => {
+    const name = clean(state.name).trim() || 'Friend';
+    const hellos = (greetings[state.vibe] || greetings.warm).map((g) => g.hi.replace('{name}', () => name));
+    const brown = 'Color(red: 0.45, green: 0.22, blue: 0.02)';
+    const minutes = (cal, date) =>
+      `${cal}.component(.hour, from: ${date}) * 60 + ${cal}.component(.minute, from: ${date})`;
+    return baseSwift()
+      .replace(/let greetings = \[.*\]/, () => `let greetings = ${JSON.stringify(hellos)}`)
+      .replace('var entry: SunnyEntry\n', () => `var entry: SunnyEntry
+    var isNight: Bool {
+        var c = Calendar.current
+        c.timeZone = TimeZone(identifier: "Asia/Kolkata") ?? .current
+        let t = ${minutes('c', 'entry.date')}
+        return t < 300 || t >= 1170
+    }
+`)
+      .replace(`.foregroundStyle(${brown})`, () => `.foregroundStyle(isNight ? Color(red: 1.0, green: 0.94, blue: 0.6) : ${brown})`)
+      .replace('.padding(8)\n', () => '.padding(8)\n                .environment(\\.colorScheme, isNight ? .dark : .light)\n')
+      .replace('let hour = istCal.component(.hour, from: entry.date)', () => `let t = ${minutes('istCal', 'entry.date')}
+            let hour = t >= 1170 && t < 1200 ? 20 : t / 60`);
+  };
+
+  // 8. Xcode steps: the template's extra @main file stops the build
+  document.querySelector('#swiftModal ol li:nth-child(2)').innerHTML =
+    'Add a Widget: <strong>File → New → Target → Widget Extension</strong>, name it SunnyWidget, and uncheck Live Activity, Control and Configuration App Intent. Then <strong>delete SunnyWidgetBundle.swift</strong>.';
+})();
+</script>
+
+<!-- SunnyBuddy cute layer -->
+<style>
+  body main button, body h1, body h2, body h3 { font-family: var(--font-rounded); }
+  body h2, body h1 { color: #be185d; }
+  body h2::after { content: " 🎀"; }
+
+  /* Bunny-soft cat ears on the phone */
+  body #iphoneWrapper { padding-top: 26px; }
+  #iphoneFrame::before, #iphoneFrame::after {
+    content: ""; position: absolute; top: -20px; width: 66px; height: 66px; z-index: -1;
+    background: radial-gradient(circle at 50% 55%, #ff8fbd 0 30%, #ffd1e3 32%);
+    border: 3px solid #fff; border-radius: 12px 50% 50% 50%;
+  }
+  #iphoneFrame::before { left: 22px; transform: rotate(12deg); }
+  #iphoneFrame::after { right: 22px; transform: rotate(78deg); }
+
+  /* Bow on the widget, heart home bar */
+  #screenContent .ios-widget-card::after, #screenContent .ios-glass.widget-tap-card::after {
+    content: "🎀"; position: absolute; top: -11px; right: 12px; font-size: 22px; transform: rotate(14deg);
+  }
+  #iphoneScreen .w-32.h-1\.5 { width: auto; height: auto; background: none; }
+  #iphoneScreen .w-32.h-1\.5::after { content: "♡ ♡ ♡"; font-size: 12px; letter-spacing: 3px; }
+
+  /* Wiggles */
+  header .bg-gradient-to-br { animation: cute-wiggle 2.4s ease-in-out infinite; }
+  #wakeScreenBtn:hover, #moodBoostBtn:hover { animation: cute-wiggle .5s ease-in-out; }
+  @keyframes cute-wiggle { 25% { rotate: -10deg; } 75% { rotate: 10deg; } }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 99px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    header .bg-gradient-to-br, #wakeScreenBtn:hover, #moodBoostBtn:hover { animation: none; }
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --font-rounded: "Fredoka", ui-rounded, sans-serif; }
+  body { background: #fff5f9 radial-gradient(#ffd3e4 2.5px, transparent 3px) 0 0 / 28px 28px; color: #5b2945; }
+</style>
+<!-- Quote & Zodiac toggle button + clickable zodiac butterflies -->
+<script>
+(() => {
+  // Toggle Quote, Zodiac Sign & Day Colour on/off together, remembered in this browser
+  let show = true;
+  try { show = localStorage.getItem('sunnybuddy_quote') !== 'off'; } catch (e) {}
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-amber-200 font-semibold text-sm shadow-sm transition cursor-pointer active:scale-95';
+  const label = () => {
+    btn.textContent = show ? '💬 Quote & Zodiac: on' : '💬 Quote & Zodiac: off';
+    btn.setAttribute('aria-pressed', String(show));
+  };
+  label();
+  document.getElementById('moodBoostBtn').after(btn);
+
+  // Popup message helper when clicking any butterfly
+  let bfPopupTimer = null;
+  function showButterflyDayColour(colorName, colorHex) {
+    const popup = document.getElementById('butterflyColorPopup');
+    const swatch = document.getElementById('bfPopupSwatch');
+    const nameEl = document.getElementById('bfPopupColorName');
+    if (!popup || !swatch || !nameEl) return;
+
+    swatch.style.background = colorHex;
+    nameEl.textContent = colorName;
+    popup.style.borderColor = colorHex;
+
+    popup.classList.remove('show');
+    void popup.offsetWidth;
+    popup.classList.add('show');
+
+    if (bfPopupTimer) clearTimeout(bfPopupTimer);
+    bfPopupTimer = setTimeout(() => {
+      popup.classList.remove('show');
+    }, 2800);
+  }
+
+  // One clickable butterfly for each of the sign's colours
+  const colours = () => (zodiacBank[state.zodiac] || zodiacBank.capricorn).colors;
+  getTitliHTML = () => colours().map((c) => `
+    <div class="titli-actor" data-color-name="${c.name}" data-color-hex="${c.hex}" title="${c.name} butterfly — click to see your day colour"><span class="titli-alert">!</span>
+      <svg viewBox="0 0 40 40" class="w-full h-full overflow-visible" fill="${c.hex}" stroke="#fff" stroke-width="1.2">
+        <g class="bf-wing-l"><ellipse cx="12.5" cy="15.5" rx="8" ry="6" transform="rotate(-24 12.5 15.5)"/><ellipse cx="14.2" cy="23.5" rx="5.4" ry="4.1" transform="rotate(18 14.2 23.5)"/></g>
+        <g class="bf-wing-r"><ellipse cx="27.5" cy="15.5" rx="8" ry="6" transform="rotate(24 27.5 15.5)"/><ellipse cx="25.8" cy="23.5" rx="5.4" ry="4.1" transform="rotate(-18 25.8 23.5)"/></g>
+        <ellipse cx="20" cy="20.5" rx="2" ry="6.2" fill="#4c1d95" stroke="none"/>
+      </svg>
+    </div>`).join('');
+
+  const size = (el) => {
+    const card = el.closest('.widget-tap-card');
+    return [card.clientWidth || 240, card.clientHeight || 100];
+  };
+  const move = (el, x, y, sec) => {
+    el.style.transition = `transform ${sec}s ease-in-out`;
+    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  };
+  const fly = (el) => {
+    if (!el.isConnected) return;
+    el.classList.remove('titli-scared');
+    const [w, h] = size(el);
+    const sec = 1.5 + Math.random() * 1.5;
+    move(el, 6 + Math.random() * Math.max(20, w - 36), 4 + Math.random() * Math.max(20, h - 32), sec);
+    el._timer = setTimeout(() => fly(el), sec * 1000 + 300);
+  };
+  const flutterOne = (el) => {
+    clearTimeout(el._timer);
+    el.classList.add('titli-scared');
+    const alert = el.querySelector('.titli-alert');
+    if (alert) {
+      alert.classList.remove('show');
+      void alert.offsetWidth;
+      alert.classList.add('show');
+    }
+    const [w, h] = size(el);
+    move(el, 6 + Math.random() * Math.max(20, w - 36), 4 + Math.random() * Math.max(20, h - 32), 0.35);
+    el._timer = setTimeout(() => fly(el), 900);
+  };
+  const all = () => document.querySelectorAll('#screenContent .titli-actor');
+  startButterflyRoam = () => all().forEach((el, i) => {
+    clearTimeout(el._timer);
+    move(el, 10 + i * size(el)[0] * 0.3, 6 + i * 8, 0);
+    el._timer = setTimeout(() => fly(el), 300 + i * 450);
+  });
+  scareTitli = () => all().forEach((el) => flutterOne(el));
+
+  // Click any butterfly -> pop its day colour message!
+  document.getElementById('screenContent').addEventListener('click', (e) => {
+    const bf = e.target.closest('.titli-actor');
+    if (!bf) return;
+    e.stopPropagation();
+    const colorName = bf.dataset.colorName || getZodiacDaily().color.name;
+    const colorHex = bf.dataset.colorHex || getZodiacDaily().color.hex;
+    playHappyChime('greet');
+    flutterOne(bf);
+    showButterflyDayColour(colorName, colorHex);
+  });
+
+  // Hide quote, zodiac sign, and colour of the day on the widget when toggled OFF
+  const render = renderScreen;
+  renderScreen = (wake) => {
+    render(wake);
+    if (show) return;
+    document.querySelectorAll('#screenContent [data-zodiac-block]').forEach((n) => n.remove());
+  };
+
+  btn.addEventListener('click', () => {
+    show = !show;
+    try { localStorage.setItem('sunnybuddy_quote', show ? 'on' : 'off'); } catch (e) {}
+    label();
+    renderScreen(false);
+  });
+
+  // Same two features in the SwiftUI code
+  const swift = generateSwiftCode;
+  generateSwiftCode = () => {
+    const list = colours().map((c) => {
+      const [r, g, b] = c.rgb.split(',').map((s) => s.trim());
+      return `Color(red: ${r}, green: ${g}, blue: ${b})`;
+    }).join(', ');
+    return swift()
+      .replace('struct HappySunflowerView', () => `let showZodiacAndQuote = ${show}
+let butterflyColors: [Color] = [${list}]
+
+struct HappySunflowerView`)
+      .replace(/Text\("🦋"\)[\s\S]*?\.rotationEffect\(\.degrees\(-12\)\)/, () => `ForEach(0..<butterflyColors.count, id: \\.self) { i in
+                Image(systemName: "ladybug.fill")
+                    .hidden()
+                    .overlay {
+                        HStack(spacing: -size * 0.03) {
+                            Ellipse().frame(width: size * 0.12, height: size * 0.17).rotationEffect(.degrees(-30))
+                            Ellipse().frame(width: size * 0.12, height: size * 0.17).rotationEffect(.degrees(30))
+                        }
+                        .foregroundStyle(butterflyColors[i])
+                    }
+                    .offset(x: size * [0.44, -0.46, 0.4][i], y: size * [-0.38, 0.12, 0.38][i])
+            }`)
+      .replace('Text("\\(entry.greeting) • \\(entry.colorName)")', () => 'Text(showZodiacAndQuote ? "\\(entry.greeting) • \\(entry.colorName)" : entry.greeting)')
+      .replace('Text(entry.zodiacQuote).font(.caption2).lineLimit(2)', () => 'if showZodiacAndQuote { Text(entry.zodiacQuote).font(.caption2).lineLimit(2) }')
+      .replace(/HStack\(spacing: 6\) \{\n\s*Text\(entry\.zodiacLabel\)[\s\S]*?\.background\(\.ultraThinMaterial, in: Capsule\(\)\)\n\s*\}/, (m) => `if showZodiacAndQuote {\n                        ${m}\n                        }`)
+      .replace(/Text\("“\\\(entry\.zodiacQuote\)”"\)[\s\S]*?\.foregroundStyle\(\.secondary\)/, (m) => `if showZodiacAndQuote {\n                        ${m}\n                        }`);
+  };
+})();
+</script>
+</body>
+</html>
