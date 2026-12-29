@@ -3048,6 +3048,163 @@ struct HappySunflowerView`)
   setCornerMode(cornerMode, false);
 })();
 </script>
+<!-- Custom Quotes Manager -->
+<script>
+(() => {
+  const STORAGE_KEY = 'sunnybuddy_custom_quotes_v1';
+  const cleanQuote = (s) => String(s || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
 
+  let customQuotes = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) customQuotes = saved.map(cleanQuote).filter(Boolean);
+  } catch (e) {}
+
+  let includeDefaultZodiac = true;
+  let customCursor = 0;
+
+  const persistQuotes = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customQuotes)); } catch (e) {}
+  };
+
+  // Build Studio UI inside the personalization card
+  const studioCard = document.querySelector('main section:last-child > div');
+  const widgetSizePanel = document.getElementById('widgetSizePanel');
+  let listEl = null;
+  let countEl = null;
+
+  if (studioCard) {
+    const box = document.createElement('div');
+    box.id = 'customQuotesPanel';
+    box.className = 'pt-2 border-t border-amber-200/70 space-y-2';
+    box.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <label for="customQuoteInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Custom Quotes</label>
+        <div class="flex items-center gap-2">
+          <span id="customQuoteCount" class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">0 saved</span>
+          <button id="toggleZodiacMixBtn" type="button" class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full border border-amber-300 bg-amber-50 text-amber-900 cursor-pointer">
+            Mix Zodiac: On
+          </button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input
+          id="customQuoteInput"
+          type="text"
+          maxlength="140"
+          placeholder="Write your own quote..."
+          class="flex-1 px-3 py-2 rounded-xl border border-amber-200 bg-amber-50/40 text-slate-900 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition"
+        />
+        <button id="addCustomQuoteBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold text-xs transition cursor-pointer shrink-0">
+          Add
+        </button>
+      </div>
+      <div id="customQuotesList" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
+    `;
+
+    if (widgetSizePanel) {
+      studioCard.insertBefore(box, widgetSizePanel);
+    } else {
+      studioCard.appendChild(box);
+    }
+
+    listEl = box.querySelector('#customQuotesList');
+    countEl = box.querySelector('#customQuoteCount');
+    const inputEl = box.querySelector('#customQuoteInput');
+    const addBtn = box.querySelector('#addCustomQuoteBtn');
+    const mixBtn = box.querySelector('#toggleZodiacMixBtn');
+
+    const addQuote = () => {
+      const q = cleanQuote(inputEl.value);
+      if (!q) return;
+      customQuotes.unshift(q);
+      customCursor = 0;
+      persistQuotes();
+      inputEl.value = '';
+      renderQuotesList();
+      if (typeof renderScreen === 'function') renderScreen(false);
+      if (typeof showToast === 'function') showToast('Custom quote added!');
+    };
+
+    addBtn.addEventListener('click', addQuote);
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addQuote();
+      }
+    });
+
+    mixBtn.addEventListener('click', () => {
+      includeDefaultZodiac = !includeDefaultZodiac;
+      mixBtn.textContent = includeDefaultZodiac ? 'Mix Zodiac: On' : 'Custom Only';
+      if (typeof renderScreen === 'function') renderScreen(false);
+    });
+  }
+
+  function renderQuotesList() {
+    if (!listEl || !countEl) return;
+    countEl.textContent = `${customQuotes.length} saved`;
+    if (!customQuotes.length) {
+      listEl.innerHTML = `<div class="text-[11px] text-slate-400 italic py-1">No custom quotes yet — add one above to mix into Sunny.</div>`;
+      return;
+    }
+    listEl.innerHTML = customQuotes.map((q, idx) => `
+      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-slate-800">
+        <button type="button" data-use-quote="${idx}" class="text-left truncate flex-1 hover:text-amber-900 cursor-pointer" title="Show this quote now">
+          “${q}”
+        </button>
+        <button type="button" data-del-quote="${idx}" class="w-6 h-6 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 cursor-pointer" title="Delete quote">
+          ×
+        </button>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-use-quote]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        customCursor = parseInt(btn.dataset.useQuote, 10) || 0;
+        if (typeof renderScreen === 'function') renderScreen(false);
+      });
+    });
+
+    listEl.querySelectorAll('[data-del-quote]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.delQuote, 10);
+        customQuotes.splice(idx, 1);
+        if (customCursor >= customQuotes.length) customCursor = 0;
+        persistQuotes();
+        renderQuotesList();
+        if (typeof renderScreen === 'function') renderScreen(false);
+      });
+    });
+  }
+
+  // Hook daily/tap quote selection so custom quotes rotate cleanly
+  const prevGetZodiacDaily = getZodiacDaily;
+  getZodiacDaily = () => {
+    const base = prevGetZodiacDaily();
+    if (!customQuotes.length) return base;
+    const z = zodiacBank[state.zodiac] || zodiacBank.capricorn;
+    const pool = includeDefaultZodiac ? [...customQuotes, ...z.quotes] : customQuotes;
+    const idx = (customCursor + state.greetingIndex) % pool.length;
+    return { ...base, quote: pool[idx] };
+  };
+
+  // Include custom quotes in generated SwiftUI code when present
+  if (typeof generateSwiftCode === 'function') {
+    const prevSwift = generateSwiftCode;
+    generateSwiftCode = () => {
+      const code = prevSwift();
+      if (!customQuotes.length) return code;
+      const escaped = customQuotes.map((q) => `        "${q.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`).join(',\n');
+      return code.replace(
+        /let zodiacQuotes = \[[\s\S]*?\]/,
+        () => `let zodiacQuotes = [\n${escaped}\n    ]`
+      );
+    };
+  }
+
+  renderQuotesList();
+})();
+</script>
 </body>
 </html>
